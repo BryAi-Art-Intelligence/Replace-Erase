@@ -867,3 +867,40 @@ column-gap: 2px !important;
   document.head.appendChild(style);
 
 })();
+/* REPLACE & ERASE — TRUE BROWN SQUARES */
+
+(function(){
+
+  const style = document.createElement('style');
+
+  style.textContent = `
+
+    body > .brown-index-wrap
+    .function-list .brown-letter-title {
+
+      width: 32px !important;
+      height: 32px !important;
+
+      min-width: 32px !important;
+      min-height: 32px !important;
+
+      max-width: 32px !important;
+      max-height: 32px !important;
+
+      box-sizing: border-box !important;
+      padding: 0 !important;
+      margin: 0 auto !important;
+
+      border-width: 2px !important;
+      border-radius: 8px !important;
+
+      font-size: 17px !important;
+      line-height: 1 !important;
+
+    }
+
+  `;
+
+  document.head.appendChild(style);
+
+})();
