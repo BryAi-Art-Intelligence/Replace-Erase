@@ -855,12 +855,13 @@ function updateBrownLetterSelection(){
       min-width: 0 !important;
     }
 
-    body > .brown-index-wrap
-    .function-list .brown-letter-title {
-      width: 100% !important;
-      aspect-ratio: 1 / 1 !important;
-      font-size: 19px !important;
-    }
+  body > .brown-index-wrap
+.function-list .brown-letter-title {
+  width: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+  height: 48px !important;
+  font-size: 19px !important;
+}
   `;
 
   document.head.appendChild(style);
