@@ -867,3 +867,33 @@ column-gap: 2px !important;
   document.head.appendChild(style);
 
 })();
+
+/* REPLACE & ERASE — CLEAN SQUARE BUTTONS */
+
+(function(){
+
+  const style = document.createElement('style');
+  style.id = 'brown-clean-squares';
+
+  style.textContent = `
+
+    body > .brown-index-wrap
+    .function-list .brown-letter-title {
+
+      box-sizing: border-box !important;
+      aspect-ratio: 1 / 1 !important;
+      width: 100% !important;
+      height: auto !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border-radius: 8px !important;
+      font-size: 17px !important;
+      line-height: 1 !important;
+
+    }
+
+  `;
+
+  document.head.appendChild(style);
+
+})();
