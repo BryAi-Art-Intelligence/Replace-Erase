@@ -428,7 +428,7 @@ function updateBrownHaze(){
     spot.className = 'brown-haze-spot';
 
     spot.style.left =
-      `${rect.left - wrapRect.left - 65}px`;
+      `${rect.left - wrapRect.left - 25}px`;
 
     spot.style.top =
       `${rect.bottom - wrapRect.top - 80}px`;
