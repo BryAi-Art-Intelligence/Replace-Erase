@@ -775,7 +775,7 @@ function updateBrownLetterSelection(){
       )].map(el => el.dataset.letter)
     );
 
-    for (const letter of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'){
+    for (const letter of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ?'){
 
       if (existing.has(letter)) continue;
 
@@ -811,7 +811,10 @@ function updateBrownLetterSelection(){
         b.querySelector('.brown-letter-title')
         ?.dataset.letter || '';
 
-      return aLetter.localeCompare(bLetter);
+if (aLetter === '?') return 1;
+if (bLetter === '?') return -1;
+
+return aLetter.localeCompare(bLetter);
 
     }).forEach(section => menu.appendChild(section));
 
