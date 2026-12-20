@@ -716,7 +716,7 @@ function updateBrownLetterSelection(){
 
     body > .brown-index-wrap
     .brown-letter-section.brown-letter-open {
-      grid-column: span 2;
+      grid-column: span 3;
     }
 
     body > .brown-index-wrap
@@ -841,7 +841,7 @@ function updateBrownLetterSelection(){
     body > .brown-index-wrap.open-function-menu
     .brown-index-menu.function-list {
       display: grid !important;
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
       grid-auto-flow: row !important;
       grid-auto-rows: min-content !important;
       align-content: start !important;
@@ -860,7 +860,9 @@ column-gap: 2px !important;
 .function-list .brown-letter-title {
   width: 100% !important;
   aspect-ratio: 1 / 1 !important;
-  height: 48px !important;
+
+height: auto !important;
+
   font-size: 19px !important;
 }
   `;
