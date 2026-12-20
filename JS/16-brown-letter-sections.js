@@ -860,9 +860,6 @@ column-gap: 2px !important;
 .function-list .brown-letter-title {
   width: 100% !important;
   aspect-ratio: 1 / 1 !important;
-
-height: auto !important;
-
   font-size: 19px !important;
 }
   `;
