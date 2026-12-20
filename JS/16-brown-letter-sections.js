@@ -934,3 +934,25 @@ column-gap: 2px !important;
   document.head.appendChild(style);
 
 })();
+
+/* REPLACE & ERASE — REMOVE BROWN HAZE */
+
+(function(){
+
+  const style = document.createElement('style');
+
+  style.textContent = `
+
+    body > .brown-index-wrap .brown-haze-layer {
+      display: none !important;
+    }
+
+    body > .brown-index-wrap .brown-letter-title::before {
+      display: none !important;
+    }
+
+  `;
+
+  document.head.appendChild(style);
+
+})();
