@@ -846,7 +846,8 @@ function updateBrownLetterSelection(){
       grid-auto-rows: min-content !important;
       align-content: start !important;
       justify-content: stretch !important;
-      gap: 2px !important;
+row-gap: 0px !important;
+column-gap: 2px !important;
     }
 
     body > .brown-index-wrap
