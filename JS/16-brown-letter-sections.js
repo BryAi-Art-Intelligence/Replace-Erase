@@ -664,7 +664,7 @@ function updateBrownLetterSelection(){
 
   style.textContent = `
     body > .brown-index-wrap.brown-letter-mode {
-      width: 112px !important;
+      width: 120px !important;
       right: 8px !important;
       gap: 4px !important;
     }
