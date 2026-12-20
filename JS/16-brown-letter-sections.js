@@ -178,7 +178,7 @@ body > .brown-index-wrap.brown-letter-mode {
   position:fixed !important;
   background:transparent !important;
   left:auto !important;
-  right:18px !important;
+  right:10px !important;
   top:20px !important;
 bottom:45px !important;
   transform:none !important;
@@ -927,9 +927,9 @@ column-gap: 2px !important;
       width: 106px !important;
       min-width: 106px !important;
 
-      padding: 3px 0 !important;
+      padding: 1px 0 !important;
       align-self: flex-end !important;
-transform: translateX(8px) !important;
+
     }
 
   `;
