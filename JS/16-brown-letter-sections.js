@@ -904,3 +904,33 @@ column-gap: 2px !important;
   document.head.appendChild(style);
 
 })();
+
+/* BROWN SQUARES — GRID WIDTH FIX */
+
+(function(){
+
+  const style = document.createElement('style');
+
+  style.textContent = `
+
+    body > .brown-index-wrap.open-function-menu
+    .brown-index-menu.function-list {
+
+      grid-template-columns: repeat(3, 32px) !important;
+
+      column-gap: 5px !important;
+      row-gap: 5px !important;
+
+      width: 106px !important;
+      min-width: 106px !important;
+
+      padding: 3px 0 !important;
+      align-self: flex-end !important;
+
+    }
+
+  `;
+
+  document.head.appendChild(style);
+
+})();
