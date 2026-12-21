@@ -951,14 +951,14 @@ body > .brown-index-wrap.open-function-menu
       -webkit-mask-image: linear-gradient(
         to right,
         black 0%,
-        black calc(100% - 35px),
+        black calc(100% - 15px),
         transparent 100%
       );
 
       mask-image: linear-gradient(
         to right,
         black 0%,
-        black calc(100% - 35px),
+        black calc(100% - 15px),
         transparent 100%
       );
 
