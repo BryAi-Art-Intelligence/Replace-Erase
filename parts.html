@@ -5,10 +5,8 @@
 
 <meta charset="UTF-8">
 
-<meta
-  name="viewport"
-  content="width=device-width, initial-scale=1.0"
->
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
 
 <title>The Parts</title>
 
@@ -18,17 +16,103 @@
 
 * {
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
-/* EMPTY CANVAS */
+/* GREY CANVAS */
 
 html,
 body {
   margin: 0;
   width: 100%;
   height: 100%;
-
   background: #343638;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+/* SELECTED PART */
+
+#selectedPart {
+  display: none;
+  padding: 12px;
+}
+
+#selectedPart.visible {
+  display: block;
+}
+
+/* ISOLATED CODE */
+
+#partCode {
+  margin: 0;
+  padding: 10px;
+
+  font-family: monospace;
+  font-size: 13px;
+  line-height: 1.6;
+
+  color: #eeeeee;
+
+  white-space: pre;
+  overflow: auto;
+  max-height: 55vh;
+}
+
+/* RENAME SECTION */
+
+.rename-wrap {
+  margin-top: 20px;
+}
+
+.rename-wrap label {
+  display: block;
+  margin-bottom: 8px;
+
+  font-size: 12px;
+  color: #aaaaaa;
+}
+
+/* RENAME TEXT FIELD */
+
+#rename {
+  width: 100%;
+  padding: 10px;
+
+  border: 1px solid #666;
+  border-radius: 8px;
+
+  background: #202224;
+  color: white;
+
+  font-size: 16px;
+  outline: none;
+}
+
+/* SAVE BUTTON */
+
+#saveName {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+
+  border: 1px solid #7b4a2a;
+  border-radius: 8px;
+
+  background: #3E281A;
+  color: #ffd6aa;
+
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#saveName:disabled {
+  opacity: .4;
+}
+
+#renameStatus {
+  font-size: 12px;
+  color: #cccccc;
 }
 
 </style>
@@ -37,7 +121,130 @@ body {
 
 <body>
 
-<!-- THE PARTS — EMPTY CANVAS -->
+<!-- SELECTED PART INTERFACE -->
+
+<div id="selectedPart">
+
+  <pre id="partCode"></pre>
+
+  <div class="rename-wrap">
+
+    <label for="rename">
+      rename part
+    </label>
+
+    <input
+      id="rename"
+      autocomplete="off"
+      autocapitalize="off"
+      spellcheck="false"
+    >
+
+    <button id="saveName">
+      save name
+    </button>
+
+    <p id="renameStatus"></p>
+
+  </div>
+
+</div>
+
+<script>
+
+/* INTERFACE ELEMENTS */
+
+const selectedPart =
+  document.getElementById("selectedPart");
+
+const partCode =
+  document.getElementById("partCode");
+
+const rename =
+  document.getElementById("rename");
+
+const saveName =
+  document.getElementById("saveName");
+
+const renameStatus =
+  document.getElementById("renameStatus");
+
+let selectionId = null;
+
+
+/* RECEIVE SELECTED CODE FROM REPLACE & ERASE */
+
+window.addEventListener("message", event => {
+
+  if (event.source !== window.parent) return;
+  if (event.origin !== location.origin) return;
+
+  const data = event.data;
+
+  if (!data) return;
+
+  if (data.type === "SHOW_PART") {
+
+    selectionId = data.selectionId;
+
+    partCode.textContent = data.code;
+    rename.value = data.name;
+
+    rename.disabled = !data.canRename;
+    saveName.disabled = !data.canRename;
+
+    renameStatus.textContent = data.canRename
+      ? ""
+      : "Renaming this part is not supported yet.";
+
+    selectedPart.classList.add("visible");
+
+  }
+
+  if (data.type === "RENAME_STATUS") {
+
+    renameStatus.textContent = data.message;
+
+  }
+
+  if (data.type === "CLEAR_PART") {
+
+    selectionId = null;
+    selectedPart.classList.remove("visible");
+
+  }
+
+});
+
+
+/* SEND NEW NAME BACK TO REPLACE & ERASE */
+
+saveName.addEventListener("click", () => {
+
+  if (selectionId === null) return;
+
+  window.parent.postMessage({
+
+    type: "RENAME_PART",
+
+    selectionId: selectionId,
+
+    newName: rename.value
+
+  }, location.origin);
+
+});
+
+
+/* CONFIRM THAT THE PARTS PAGE IS READY */
+
+window.parent.postMessage({
+
+  type: "PARTS_READY"
+
+}, location.origin);
+
+</script>
 
 </body>
 
