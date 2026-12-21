@@ -938,34 +938,4 @@ body > .brown-index-wrap.open-function-menu
   document.head.appendChild(style);
 
 })();
-/* CODE — RIGHT EDGE FADE */
 
-(function(){
-
-  const style = document.createElement('style');
-
-  style.textContent = `
-
-    #codeView .code-line pre {
-
-      -webkit-mask-image: linear-gradient(
-        to right,
-        black 0%,
-        black calc(100% - 15px),
-        transparent 100%
-      );
-
-      mask-image: linear-gradient(
-        to right,
-        black 0%,
-        black calc(100% - 15px),
-        transparent 100%
-      );
-
-    }
-
-  `;
-
-  document.head.appendChild(style);
-
-})();
