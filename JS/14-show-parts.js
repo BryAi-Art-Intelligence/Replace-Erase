@@ -568,10 +568,7 @@ function escapeHTML(text){
   style.textContent = `
 
     #codeView .code-line pre {
-    width: 100%;
-max-width: none;
-min-width: 0;
-flex: 1;
+
 
       -webkit-mask-image: linear-gradient(
         to right,
