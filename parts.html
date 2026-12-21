@@ -198,9 +198,6 @@ h2 {
 
 <body>
 
-<button class="parts-open" id="openParts">
-  the parts
-</button>
 
 <div class="lightbox" id="lightbox">
 
@@ -585,17 +582,13 @@ ${safeHTML}
 }
 
 
-/* OPEN */
+/* AUTOMATICALLY OPEN */
 
-openButton.addEventListener("click", () => {
+lightbox.classList.add("open");
 
-  lightbox.classList.add("open");
-
-  renderPart(
-    selectedButton.dataset.part
-  );
-
-});
+renderPart(
+  selectedButton.dataset.part
+);
 
 
 /* CLOSE */
