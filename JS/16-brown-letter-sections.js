@@ -939,3 +939,281 @@ body > .brown-index-wrap.open-function-menu
 
 })();
 
+/* =========================================
+   REPLACE & ERASE — THE PARTS CONNECTION
+   ========================================= */
+
+(function(){
+
+  let selectedRenameItem = null;
+  let selectedSource = null;
+  let selectionId = 0;
+
+
+/* SEND INFORMATION TO THE PARTS IFRAME */
+
+  function sendToParts(data){
+
+    const frame = document.getElementById(
+      "rename-parts-frame"
+    );
+
+    if (!frame || !frame.contentWindow) return;
+
+    frame.contentWindow.postMessage(
+      data,
+      location.origin
+    );
+
+  }
+
+
+/* DISPLAY THE SELECTED CODE */
+
+  function displaySelectedPart(){
+
+    const item = selectedRenameItem;
+
+    if (!item) return;
+
+    const part = currentParts[item.index];
+
+    if (!part) return;
+
+    const keys = getBrownItemLineKeys(item);
+
+    if (!keys.length) return;
+
+    const lines = part.content.split("\n");
+
+    const code = keys.map(key => {
+
+      const number = Number(
+        key.split(":")[1]
+      );
+
+      return lines[number - 1] ?? "";
+
+    }).join("\n");
+
+    const info = getBrownRenameInfo(item);
+
+    selectedSource = part.content;
+
+    sendToParts({
+
+      type: "SHOW_PART",
+
+      selectionId: selectionId,
+
+      name: info
+        ? info.prefix + info.oldName
+        : item.label,
+
+      code: code,
+
+      canRename: Boolean(info)
+
+    });
+
+  }
+
+
+/* OVERRIDE THE OLD SEPARATE PREVIEW */
+
+  showRenameArrangeSection = function(item){
+
+    const oldPreview = document.getElementById(
+      "rename-arrange-preview"
+    );
+
+    if (oldPreview) oldPreview.remove();
+
+    selectedRenameItem = item;
+    selectionId++;
+
+    displaySelectedPart();
+
+  };
+
+
+/* PRESERVE RENAME MODE AFTER MENU REFRESH */
+
+  const previousBuild = buildBrownIndexBar;
+
+  buildBrownIndexBar = function(){
+
+    previousBuild.apply(this, arguments);
+
+    const view = document.querySelector(
+      "#codeView"
+    );
+
+    if (view?.dataset.renameHidden !== "true") {
+      return;
+    }
+
+    const button = document.querySelector(
+      ".brown-index-wrap .function-menu-toggle"
+    );
+
+    if (button) {
+      button.style.color = "#FFCC33";
+    }
+
+  };
+
+
+/* RECEIVE MESSAGES FROM THE PARTS PAGE */
+
+  window.addEventListener("message", event => {
+
+    const frame = document.getElementById(
+      "rename-parts-frame"
+    );
+
+    if (!frame) return;
+    if (event.source !== frame.contentWindow) return;
+    if (event.origin !== location.origin) return;
+
+    const data = event.data;
+
+    if (!data) return;
+
+
+/* IFRAME FINISHED LOADING */
+
+    if (data.type === "PARTS_READY") {
+
+      displaySelectedPart();
+
+      return;
+
+    }
+
+
+/* SAVE THE NEW NAME */
+
+    if (data.type !== "RENAME_PART") return;
+
+    if (frame.style.display === "none") return;
+
+    if (!selectedRenameItem) return;
+
+    if (data.selectionId !== selectionId) return;
+
+    const item = selectedRenameItem;
+
+    const part = currentParts[item.index];
+
+    const info = getBrownRenameInfo(item);
+
+    if (!part || !info) return;
+
+
+/* PROTECT AGAINST OUTDATED CODE */
+
+    if (part.content !== selectedSource) {
+
+      sendToParts({
+
+        type: "RENAME_STATUS",
+
+        message: "Code changed. Select the part again."
+
+      });
+
+      return;
+
+    }
+
+
+/* VALIDATE THE NEW NAME */
+
+    const newName = String(data.newName || "")
+      .trim()
+      .replace(/^[.#]/, "");
+
+    if (!/^[A-Za-z_][A-Za-z0-9_-]*$/.test(newName)) {
+
+      sendToParts({
+
+        type: "RENAME_STATUS",
+
+        message: "Enter a valid name."
+
+      });
+
+      return;
+
+    }
+
+    if (newName === info.oldName) return;
+
+
+/* USE THE EXISTING RENAME ENGINE */
+
+    renameBrownItemInCode(
+
+      item,
+
+      info.prefix + newName
+
+    );
+
+
+/* FIND THE UPDATED BROWN BUTTON */
+
+    const updatedLabel = item.label.replace(
+
+      info.prefix + info.oldName,
+
+      info.prefix + newName
+
+    );
+
+    const updatedChip = [
+
+      ...document.querySelectorAll(
+        ".brown-index-chip"
+      )
+
+    ].find(chip => {
+
+      return chip.brownItem?.index === item.index &&
+        chip.brownItem?.label === updatedLabel;
+
+    });
+
+
+/* REFRESH THE ISOLATED CODE */
+
+    if (updatedChip) {
+
+      selectedRenameItem = updatedChip.brownItem;
+
+      selectionId++;
+
+      displaySelectedPart();
+
+    } else {
+
+      selectedRenameItem = null;
+
+      sendToParts({
+        type: "CLEAR_PART"
+      });
+
+    }
+
+    sendToParts({
+
+      type: "RENAME_STATUS",
+
+      message: "Name updated."
+
+    });
+
+  });
+
+})();
