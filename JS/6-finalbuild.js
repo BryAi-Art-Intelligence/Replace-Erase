@@ -70,3 +70,17 @@ async function copyFinalBuild(){
     alert("Copy failed. Try again.");
   }
 }
+
+/* FINAL BUILD — BACK BUTTON */
+
+const finalBackBtn = document.createElement("button");
+
+finalBackBtn.className = "final-back-btn";
+finalBackBtn.textContent = "←";
+finalBackBtn.setAttribute("aria-label", "Back to parts");
+
+document.body.appendChild(finalBackBtn);
+
+finalBackBtn.addEventListener("click", () => {
+  document.body.classList.remove("unified-mode");
+});
