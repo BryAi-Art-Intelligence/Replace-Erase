@@ -345,7 +345,6 @@ function renderBlockMode(animated = false){
   enableToolbarSwipe();
   enableInsertGapSwipe();
   enableSectionTapSelect();
-  enableFunctionLineTap();
   enableLineNumberToggle();
   installLineNumberTouchZones();
   requestAnimationFrame(updateLineNumberTouchZones);
