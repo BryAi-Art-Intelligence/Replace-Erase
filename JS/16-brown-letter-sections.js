@@ -1217,3 +1217,23 @@ body > .brown-index-wrap.open-function-menu
   });
 
 })();
+
+/* FINAL BUILD — HIDE BROWN SECTIONS */
+
+(function(){
+
+  const style = document.createElement('style');
+
+  style.id = 'brown-final-build-visibility';
+
+  style.textContent = `
+
+    body.unified-mode > .brown-index-wrap.brown-letter-mode {
+      display: none !important;
+    }
+
+  `;
+
+  document.head.appendChild(style);
+
+})();
