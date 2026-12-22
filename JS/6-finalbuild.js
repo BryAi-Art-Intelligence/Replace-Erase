@@ -82,5 +82,5 @@ finalBackBtn.setAttribute("aria-label", "Back to parts");
 document.body.appendChild(finalBackBtn);
 
 finalBackBtn.addEventListener("click", () => {
-  document.body.classList.remove("unified-mode");
+  renderBlockMode();
 });
