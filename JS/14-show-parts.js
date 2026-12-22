@@ -344,7 +344,6 @@ function renderBlockMode(animated = false){
   buildSelectedLineTools();
   enableToolbarSwipe();
   enableInsertGapSwipe();
-  enableBlockSelectionAndErase();
   enableSectionTapSelect();
   enableFunctionLineTap();
   enableLineNumberToggle();
