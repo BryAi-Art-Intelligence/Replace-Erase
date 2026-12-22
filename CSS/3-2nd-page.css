@@ -103,7 +103,7 @@ bottom:105px !important;
 .code-view .code-line{
   display:flex !important;
   flex-direction:row !important;
-  align-items:flex-start !important;
+  align-items:center !important;
   position:relative !important;
   min-width:0 !important;
   gap:6px !important;
