@@ -419,3 +419,9 @@ body:has(.code-view.is-scrolling) .type-toolbar{
   opacity:0 !important;
   pointer-events:none !important;
 }
+
+/* FINAL BUILD — HIDE SWIPE BAR */
+
+body.unified-mode .type-toolbar{
+  display:none !important;
+}
