@@ -81,6 +81,15 @@ function enableLineNumberToggle(){
   let pointerId = null;
   let touched = new Set();
 
+  let fingerX = 0;
+  let fingerY = 0;
+  let scrollFrame = null;
+
+  // AUTO-SCROLL ADJUSTMENTS
+  const edgeZone = 55;
+  const maxSpeed = 12;
+  const bottomCutoff = 118;
+
   function applyButton(button, y){
     if (!lineNumberIsVisible(button, y)) return;
 
@@ -95,64 +104,218 @@ function enableLineNumberToggle(){
     else selectedLines.add(key);
 
     const row = button.closest(".code-line");
-    if (row) row.classList.toggle("selected-line", selectedLines.has(key));
+
+    if (row){
+      row.classList.toggle(
+        "selected-line",
+        selectedLines.has(key)
+      );
+    }
 
     updateSelectedLineTools();
     updateBrownLetterSelection();
   }
 
-  function buttonFromPoint(x,y){
-    const el = document.elementFromPoint(x,y);
+  function buttonFromPoint(x, y){
+    const el = document.elementFromPoint(x, y);
     if (!el) return null;
+
     const button = el.closest(".line-number-box");
-    return lineNumberIsVisible(button, y) ? button : null;
+
+    return lineNumberIsVisible(button, y)
+      ? button
+      : null;
+  }
+
+  function applyRange(x, startY, endY){
+    const view = codeView.getBoundingClientRect();
+
+    const top = Math.max(
+      view.top,
+      Math.min(startY, endY)
+    );
+
+    const bottom = Math.min(
+      view.bottom - bottomCutoff - 1,
+      Math.max(startY, endY)
+    );
+
+    if (bottom < top) return;
+
+    buttons.forEach(button => {
+      const rect = button.getBoundingClientRect();
+
+      if (x < rect.left || x > rect.right) return;
+      if (rect.bottom <= top || rect.top > bottom) return;
+
+      const y = Math.max(top, rect.top);
+
+      applyButton(button, y);
+    });
+  }
+
+  function autoScroll(){
+    scrollFrame = null;
+
+    if (!active) return;
+
+    const view = codeView.getBoundingClientRect();
+    const top = view.top;
+    const bottom = view.bottom - bottomCutoff;
+
+    let speed = 0;
+
+    if (fingerY > bottom - edgeZone){
+      const strength = Math.min(
+        1,
+        (fingerY - (bottom - edgeZone)) / edgeZone
+      );
+
+      speed = Math.max(
+        1,
+        strength * maxSpeed
+      );
+    }
+
+    else if (fingerY < top + edgeZone){
+      const strength = Math.min(
+        1,
+        ((top + edgeZone) - fingerY) / edgeZone
+      );
+
+      speed = -Math.max(
+        1,
+        strength * maxSpeed
+      );
+    }
+
+    if (speed !== 0){
+      const selectionY = Math.max(
+        top + 1,
+        Math.min(bottom - 1, fingerY)
+      );
+
+      const previousScroll = codeView.scrollTop;
+
+      codeView.scrollTop += speed;
+
+      const movement =
+        codeView.scrollTop - previousScroll;
+
+      if (movement !== 0){
+        updateLineNumberTouchZones();
+
+        applyRange(
+          fingerX,
+          selectionY - movement,
+          selectionY
+        );
+      }
+    }
+
+    scrollFrame = requestAnimationFrame(autoScroll);
+  }
+
+  function stopSelection(){
+    active = false;
+    pointerId = null;
+    touched = new Set();
+
+    if (scrollFrame !== null){
+      cancelAnimationFrame(scrollFrame);
+      scrollFrame = null;
+    }
   }
 
   buttons.forEach(button => {
+
     button.addEventListener("pointerdown", e => {
-      // Do not capture or select touches in the invisible fade area.
-      if (!lineNumberIsVisible(button, e.clientY)) return;
+      if (active) return;
+
+      if (!lineNumberIsVisible(button, e.clientY)){
+        return;
+      }
 
       e.preventDefault();
       e.stopPropagation();
 
-      const key = `${button.dataset.block}:${button.dataset.line}`;
+      const key =
+        `${button.dataset.block}:${button.dataset.line}`;
 
       active = true;
       pointerId = e.pointerId;
       touched = new Set();
-      mode = selectedLines.has(key) ? "remove" : "add";
+
+      mode = selectedLines.has(key)
+        ? "remove"
+        : "add";
+
+      fingerX = e.clientX;
+      fingerY = e.clientY;
 
       button.setPointerCapture(e.pointerId);
+
       applyButton(button, e.clientY);
+
+      scrollFrame = requestAnimationFrame(autoScroll);
     });
 
     button.addEventListener("pointermove", e => {
-      if (!active || e.pointerId !== pointerId) return;
+      if (!active || e.pointerId !== pointerId){
+        return;
+      }
+
       e.preventDefault();
       e.stopPropagation();
-      applyButton(buttonFromPoint(e.clientX, e.clientY), e.clientY);
+
+      const previousY = fingerY;
+
+      fingerX = e.clientX;
+      fingerY = e.clientY;
+
+      applyRange(
+        fingerX,
+        previousY,
+        fingerY
+      );
+
+      applyButton(
+        buttonFromPoint(fingerX, fingerY),
+        fingerY
+      );
     });
 
     button.addEventListener("pointerup", e => {
       if (e.pointerId !== pointerId) return;
-      active = false;
-      pointerId = null;
-      touched = new Set();
-      try{ button.releasePointerCapture(e.pointerId); }catch(err){}
+
+      stopSelection();
+
+      try{
+        button.releasePointerCapture(e.pointerId);
+      }catch(err){}
     });
 
     button.addEventListener("pointercancel", e => {
-      active = false;
-      pointerId = null;
-      touched = new Set();
-      try{ button.releasePointerCapture(e.pointerId); }catch(err){}
+      if (e.pointerId !== pointerId) return;
+
+      stopSelection();
+
+      try{
+        button.releasePointerCapture(e.pointerId);
+      }catch(err){}
+    });
+
+    button.addEventListener("lostpointercapture", e => {
+      if (e.pointerId !== pointerId) return;
+
+      stopSelection();
     });
 
     button.addEventListener("click", e => {
       e.preventDefault();
       e.stopPropagation();
     });
+
   });
 }
 
