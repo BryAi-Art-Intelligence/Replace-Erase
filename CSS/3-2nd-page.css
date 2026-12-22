@@ -255,3 +255,28 @@ body.unified-mode .code-view{
   -webkit-mask-image:none !important;
   mask-image:none !important;
 }
+
+/* FINAL BUILD — BACK ARROW */
+
+.final-back-btn{
+  display:none;
+  position:fixed;
+  top:12px;
+  left:12px;
+  width:36px;
+  height:36px;
+  padding:0;
+  border:1px solid #aaa;
+  border-radius:10px;
+  background:#fff;
+  color:#333;
+  font-size:24px;
+  align-items:center;
+  justify-content:center;
+  z-index:999999;
+  cursor:pointer;
+}
+
+body.unified-mode .final-back-btn{
+  display:flex;
+}
