@@ -241,3 +241,17 @@ body > .brown-index-wrap
 .brown-letter-title.brown-apple-pulse:not(.brown-letter-blue) {
   color:#741A14 !important;
 }
+
+/* FINAL BUILD — FULL SCREEN CODE */
+
+body.unified-mode .code-view{
+  left:0px !important;
+  right:0px !important;
+  width:auto !important;
+
+  overflow-x:auto !important;
+  touch-action:pan-x pan-y;
+
+  -webkit-mask-image:none !important;
+  mask-image:none !important;
+}
