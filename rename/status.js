@@ -15,12 +15,6 @@ function setupStatus() {
 }
 
 function fadeStatusAfterPaste() {
-  const privacyData = document.getElementById("privacy-data");
-
-  if (privacyData) {
-    privacyData.classList.add("status-faded");
-  }
-
   if (statusWasPressed && status) {
     status.classList.add("status-faded");
   }
