@@ -80,6 +80,8 @@ function enableLineNumberToggle(){
   let mode = "add";
   let pointerId = null;
   let touched = new Set();
+let originalSelection = new Set();
+let anchorIndex = -1;
 
   let fingerX = 0;
   let fingerY = 0;
@@ -90,31 +92,45 @@ function enableLineNumberToggle(){
   const maxSpeed = 12;
   const bottomCutoff = 118;
 
-  function applyButton(button, y){
-    if (!lineNumberIsVisible(button, y)) return;
+function applyButton(button, y){
+  if (!lineNumberIsVisible(button, y)) return;
 
-    const block = button.dataset.block;
-    const line = button.dataset.line;
-    const key = `${block}:${line}`;
+  const currentIndex = buttons.indexOf(button);
 
-    if (touched.has(key)) return;
-    touched.add(key);
+  if (currentIndex === -1) return;
 
-    if (mode === "remove") selectedLines.delete(key);
-    else selectedLines.add(key);
+  if (anchorIndex === -1){
+    anchorIndex = currentIndex;
+  }
 
-    const row = button.closest(".code-line");
+  const start = Math.min(anchorIndex, currentIndex);
+  const end = Math.max(anchorIndex, currentIndex);
 
-    if (row){
-      row.classList.toggle(
-        "selected-line",
-        selectedLines.has(key)
-      );
+  buttons.forEach((btn, index) => {
+    const key = `${btn.dataset.block}:${btn.dataset.line}`;
+
+    let selected = originalSelection.has(key);
+
+    if (index >= start && index <= end){
+      selected = mode === "add";
     }
 
-    updateSelectedLineTools();
-    updateBrownLetterSelection();
-  }
+    if (selected){
+      selectedLines.add(key);
+    }else{
+      selectedLines.delete(key);
+    }
+
+    const row = btn.closest(".code-line");
+
+    if (row){
+      row.classList.toggle("selected-line", selected);
+    }
+  });
+
+  updateSelectedLineTools();
+  updateBrownLetterSelection();
+}
 
   function buttonFromPoint(x, y){
     const el = document.elementFromPoint(x, y);
@@ -127,32 +143,23 @@ function enableLineNumberToggle(){
       : null;
   }
 
-  function applyRange(x, startY, endY){
-    const view = codeView.getBoundingClientRect();
+function applyRange(x, startY, endY){
+  const view = codeView.getBoundingClientRect();
 
-    const top = Math.max(
-      view.top,
-      Math.min(startY, endY)
-    );
-
-    const bottom = Math.min(
+  const y = Math.max(
+    view.top + 1,
+    Math.min(
       view.bottom - bottomCutoff - 1,
-      Math.max(startY, endY)
-    );
+      endY
+    )
+  );
 
-    if (bottom < top) return;
+  const button = buttonFromPoint(x, y);
 
-    buttons.forEach(button => {
-      const rect = button.getBoundingClientRect();
-
-      if (x < rect.left || x > rect.right) return;
-      if (rect.bottom <= top || rect.top > bottom) return;
-
-      const y = Math.max(top, rect.top);
-
-      applyButton(button, y);
-    });
+  if (button){
+    applyButton(button, y);
   }
+}
 
   function autoScroll(){
     scrollFrame = null;
@@ -242,9 +249,12 @@ function enableLineNumberToggle(){
       const key =
         `${button.dataset.block}:${button.dataset.line}`;
 
-      active = true;
-      pointerId = e.pointerId;
-      touched = new Set();
+active = true;
+pointerId = e.pointerId;
+touched = new Set();
+
+originalSelection = new Set(selectedLines);
+anchorIndex = buttons.indexOf(button);
 
       mode = selectedLines.has(key)
         ? "remove"
