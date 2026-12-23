@@ -132,16 +132,17 @@ function applyButton(button, y){
   updateBrownLetterSelection();
 }
 
-  function buttonFromPoint(x, y){
-    const el = document.elementFromPoint(x, y);
-    if (!el) return null;
+function buttonFromPoint(x, y){
+  return buttons.find(button => {
+    const rect = button.getBoundingClientRect();
 
-    const button = el.closest(".line-number-box");
-
-    return lineNumberIsVisible(button, y)
-      ? button
-      : null;
-  }
+    return (
+      y >= rect.top &&
+      y < rect.bottom &&
+      lineNumberIsVisible(button, y)
+    );
+  }) || null;
+}
 
 function applyRange(x, startY, endY){
   const view = codeView.getBoundingClientRect();
