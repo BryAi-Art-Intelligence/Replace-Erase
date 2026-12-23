@@ -19,7 +19,7 @@
   transition:
     color .22s ease,
     text-shadow .22s ease,
-    opacity .45s ease;
+
   touch-action:manipulation;
 }
 
