@@ -20,6 +20,8 @@ function lineNumberIsVisible(button, y){
   const view = codeView.getBoundingClientRect();
   const rect = button.getBoundingClientRect();
   const fadeBottom = view.bottom - 118;
+const extraLines = 3;
+let autoScrollDirection = 0;
   const visibleTop = Math.max(view.top, rect.top);
   const visibleBottom = Math.min(fadeBottom, rect.bottom);
   if (visibleBottom <= visibleTop) return false;
@@ -189,6 +191,8 @@ function enableLineNumberToggle(){
       );
     }
 
+autoScrollDirection = Math.sign(speed);
+
     if (speed !== 0){
       const selectionY = Math.max(
         top + 1,
@@ -243,6 +247,7 @@ function enableLineNumberToggle(){
         `${button.dataset.block}:${button.dataset.line}`;
 
       active = true;
+autoScrollDirection = 0;
       pointerId = e.pointerId;
       touched = new Set();
 
@@ -286,14 +291,29 @@ function enableLineNumberToggle(){
     });
 
     button.addEventListener("pointerup", e => {
-      if (e.pointerId !== pointerId) return;
+  if (e.pointerId !== pointerId) return;
 
-      stopSelection();
+  const direction = autoScrollDirection;
 
-      try{
-        button.releasePointerCapture(e.pointerId);
-      }catch(err){}
+  stopSelection();
+  autoScrollDirection = 0;
+
+  try{
+    button.releasePointerCapture(e.pointerId);
+  }catch(err){}
+
+  if (direction !== 0){
+    const row = button.closest(".code-line");
+    const lineHeight = row
+      ? row.getBoundingClientRect().height
+      : 24;
+
+    codeView.scrollBy({
+      top: direction * lineHeight * extraLines,
+      behavior: "smooth"
     });
+  }
+});
 
     button.addEventListener("pointercancel", e => {
       if (e.pointerId !== pointerId) return;
