@@ -95,3 +95,8 @@
   right:auto !important;
   z-index:2000 !important;
 }
+
+#privacy-data.status-faded{
+  opacity:0 !important;
+  pointer-events:none !important;
+}
