@@ -353,3 +353,33 @@ body.code-reveal #codeView .code-line pre{
   width:auto !important;
   min-width:0 !important;
 }
+
+/* CODE REVEAL — SMOOTH FINESSE */
+
+body:not(.unified-mode) #codeView{
+  transition:
+    right .5s cubic-bezier(.22,1,.36,1),
+    bottom .2s ease !important;
+}
+
+body > .brown-index-wrap.brown-letter-mode{
+  transition:
+    opacity .4s ease,
+    visibility .4s ease !important;
+}
+
+body.code-reveal #codeView .code-line pre{
+  -webkit-mask-image:linear-gradient(
+    to right,
+    black 0%,
+    black calc(100% - 18px),
+    transparent 100%
+  ) !important;
+
+  mask-image:linear-gradient(
+    to right,
+    black 0%,
+    black calc(100% - 18px),
+    transparent 100%
+  ) !important;
+}
