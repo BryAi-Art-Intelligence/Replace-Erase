@@ -640,10 +640,11 @@ function updateBrownLetterSelection(){
       const item = chip.brownItem;
       if (!item) return false;
 
-      return getBrownItemLineKeys(item).some(
-        key => selectedLines.has(key)
-      );
-    });
+   const keys = getBrownItemLineKeys(item);
+
+return keys.length > 0 && keys.every(
+  key => selectedLines.has(key)
+);
 
     if (letter){
       letter.classList.toggle(
