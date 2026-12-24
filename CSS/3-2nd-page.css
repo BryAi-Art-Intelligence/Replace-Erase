@@ -383,3 +383,13 @@ body.code-reveal #codeView .code-line pre{
     transparent 100%
   ) !important;
 }
+
+
+/* CODE REVEAL — INTERACTIVE ZOOM */
+
+body.code-reveal:not(.unified-mode)
+#codeView .code-line{
+
+  zoom:var(--code-reveal-zoom, 1);
+
+}
