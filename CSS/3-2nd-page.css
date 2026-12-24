@@ -320,3 +320,66 @@ body.code-reveal #codeView .code-line pre{
   -webkit-mask-image:none !important;
   mask-image:none !important;
 }
+
+/* CODE REVEAL — BROWN MENU CONCEAL */
+
+body.code-reveal > .brown-index-wrap.brown-letter-mode{
+  opacity:0 !important;
+  visibility:hidden !important;
+  pointer-events:none !important;
+}
+
+body.code-reveal > .brown-index-wrap.brown-letter-mode *{
+  pointer-events:none !important;
+}
+
+/* CODE REVEAL — FULL WIDTH */
+
+body.code-reveal:not(.unified-mode) #codeView{
+  right:0px !important;
+  padding-right:8px !important;
+}
+
+body.code-reveal #codeView .code-line,
+body.code-reveal #codeView .code-lines,
+body.code-reveal #codeView .code-line pre{
+  -webkit-mask-image:none !important;
+  mask-image:none !important;
+  max-width:none !important;
+}
+
+body.code-reveal #codeView .code-line pre{
+  flex:1 1 0 !important;
+  width:auto !important;
+  min-width:0 !important;
+}
+
+/* CODE REVEAL — SMOOTH FINESSE */
+
+body:not(.unified-mode) #codeView{
+  transition:
+    right .5s cubic-bezier(.22,1,.36,1),
+    bottom .2s ease !important;
+}
+
+body > .brown-index-wrap.brown-letter-mode{
+  transition:
+    opacity .4s ease,
+    visibility .4s ease !important;
+}
+
+body.code-reveal #codeView .code-line pre{
+  -webkit-mask-image:linear-gradient(
+    to right,
+    black 0%,
+    black calc(100% - 18px),
+    transparent 100%
+  ) !important;
+
+  mask-image:linear-gradient(
+    to right,
+    black 0%,
+    black calc(100% - 18px),
+    transparent 100%
+  ) !important;
+}
