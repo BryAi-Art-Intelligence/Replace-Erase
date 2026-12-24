@@ -280,3 +280,43 @@ body.unified-mode .code-view{
 body.unified-mode .final-back-btn{
   display:flex;
 }
+
+/* CODE REVEAL — EXPANDED READING MODE */
+
+body:not(.unified-mode) .code-view{
+  transition:
+    -webkit-mask-image .2s ease,
+    mask-image .2s ease,
+    bottom .2s ease,
+    right .3s ease !important;
+}
+
+/* Brown sections fade */
+
+body > .brown-index-wrap,
+.code-view .brown-index-wrap{
+  transition:opacity .25s ease,
+             visibility .25s ease !important;
+}
+
+/* Conceal brown sections */
+
+body.code-reveal > .brown-index-wrap,
+body.code-reveal .code-view .brown-index-wrap{
+  opacity:0 !important;
+  visibility:hidden !important;
+  pointer-events:none !important;
+}
+
+/* Expand code toward right edge */
+
+body.code-reveal:not(.unified-mode) .code-view{
+  right:8px !important;
+}
+
+/* Remove right-edge code fade */
+
+body.code-reveal #codeView .code-line pre{
+  -webkit-mask-image:none !important;
+  mask-image:none !important;
+}
