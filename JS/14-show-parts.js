@@ -645,36 +645,74 @@ function escapeHTML(text){
 
 })();
 
-/* CODE REVEAL — LONG PRESS TOGGLE */
+
+/* CODE REVEAL — HOLD, REVEAL & ZOOM */
 
 (function(){
 
   const HOLD_TIME = 400;
   const MOVE_LIMIT = 8;
+  const MIN_ZOOM = 0.35;
+  const ZOOM_DISTANCE = 240;
 
   let timer = null;
-  let pointer = null;
+  let finger = null;
   let startX = 0;
   let startY = 0;
+  let zoomStartY = 0;
+
   let activated = false;
+  let zooming = false;
   let suppressClickUntil = 0;
 
+  let zoom = 1;
+  let frame = null;
+
+  function setZoom(value){
+
+    zoom = Math.max(
+      MIN_ZOOM,
+      Math.min(1, value)
+    );
+
+    if (frame !== null) return;
+
+    frame = requestAnimationFrame(() => {
+
+      codeView.style.setProperty(
+        "--code-reveal-zoom", zoom
+      );
+
+      frame = null;
+
+    });
+
+  }
+
   function cancelHold(){
+
     clearTimeout(timer);
     timer = null;
+
   }
 
   function resetHold(){
+
     cancelHold();
-    pointer = null;
+
+    finger = null;
     activated = false;
+    zooming = false;
+
   }
 
-  codeView.addEventListener("pointerdown", e => {
+  codeView.addEventListener("touchstart", e => {
 
-    if (document.body.classList.contains("unified-mode")) return;
+    if (
+      document.body.classList.contains("unified-mode")
+    ) return;
 
-    if (!e.isPrimary || e.button !== 0) return;
+    if (e.touches.length !== 1) return;
 
     if (!e.target.closest(".code-line pre")) return;
 
@@ -686,15 +724,31 @@ function escapeHTML(text){
 
     suppressClickUntil = 0;
 
-    pointer = e.pointerId;
-    startX = e.clientX;
-    startY = e.clientY;
+    const touch = e.changedTouches[0];
+
+    finger = touch.identifier;
+    startX = touch.clientX;
+    startY = touch.clientY;
 
     timer = setTimeout(() => {
 
       activated = true;
 
-      document.body.classList.toggle("code-reveal");
+      const revealed = document.body.classList.toggle(
+        "code-reveal"
+      );
+
+      if (revealed){
+
+        zooming = true;
+        zoomStartY = startY;
+
+      } else {
+
+        zooming = false;
+        setZoom(1);
+
+      }
 
       timer = null;
 
@@ -702,44 +756,77 @@ function escapeHTML(text){
 
   }, { passive:true });
 
-  window.addEventListener("pointermove", e => {
+  window.addEventListener("touchmove", e => {
 
-    if (e.pointerId !== pointer) return;
+    if (finger === null) return;
+
+    const touch = Array.from(e.touches).find(
+      t => t.identifier === finger
+    );
+
+    if (!touch) return;
+
+    if (activated){
+
+      if (e.cancelable){
+        e.preventDefault();
+      }
+
+      if (zooming){
+
+        const distance = touch.clientY - zoomStartY;
+
+        setZoom(
+          1 - distance / ZOOM_DISTANCE
+        );
+
+      }
+
+      return;
+
+    }
 
     const distance = Math.hypot(
-      e.clientX - startX,
-      e.clientY - startY
+      touch.clientX - startX,
+      touch.clientY - startY
     );
 
     if (distance > MOVE_LIMIT){
-      cancelHold();
+
+      resetHold();
+
     }
 
-  }, { passive:true });
+  }, { passive:false, capture:true });
 
-  window.addEventListener("pointerup", e => {
+  window.addEventListener("touchend", e => {
 
-    if (e.pointerId !== pointer) return;
+    if (finger === null) return;
+
+    const ended = Array.from(e.changedTouches).some(
+      t => t.identifier === finger
+    );
+
+    if (!ended) return;
 
     if (activated){
+
       suppressClickUntil = Date.now() + 500;
+
     }
 
     resetHold();
 
   });
 
-  window.addEventListener("pointercancel", e => {
-
-    if (e.pointerId !== pointer) return;
-
-    resetHold();
-
-  });
+  window.addEventListener("touchcancel", resetHold);
 
   codeView.addEventListener("click", e => {
 
-    if (activated || Date.now() < suppressClickUntil){
+    if (
+      activated ||
+      Date.now() < suppressClickUntil
+    ){
 
       e.preventDefault();
       e.stopImmediatePropagation();
@@ -753,15 +840,24 @@ function escapeHTML(text){
   codeView.addEventListener("contextmenu", e => {
 
     if (e.target.closest(".code-line pre")){
+
       e.preventDefault();
+
     }
 
   });
 
-  codeView.addEventListener("scroll", cancelHold, {
-    passive:true
-  });
+  codeView.addEventListener("scroll", () => {
+
+    if (!activated){
+
+      resetHold();
+
+    }
+
+  }, { passive:true });
 
   window.addEventListener("blur", resetHold);
 
 })();
+
