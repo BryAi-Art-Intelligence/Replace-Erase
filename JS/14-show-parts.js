@@ -644,3 +644,124 @@ function escapeHTML(text){
   document.head.appendChild(style);
 
 })();
+
+/* CODE REVEAL — LONG PRESS TOGGLE */
+
+(function(){
+
+  const HOLD_TIME = 400;
+  const MOVE_LIMIT = 8;
+
+  let timer = null;
+  let pointer = null;
+  let startX = 0;
+  let startY = 0;
+  let activated = false;
+  let suppressClickUntil = 0;
+
+  function cancelHold(){
+    clearTimeout(timer);
+    timer = null;
+  }
+
+  function resetHold(){
+    cancelHold();
+    pointer = null;
+    activated = false;
+  }
+
+  codeView.addEventListener("pointerdown", e => {
+
+    if (document.body.classList.contains("unified-mode")) return;
+
+    if (!e.isPrimary || e.button !== 0) return;
+
+    if (!e.target.closest(".code-line pre")) return;
+
+    if (e.target.closest(
+      ".line-number-box, .block-editor, .brown-index-wrap"
+    )) return;
+
+    resetHold();
+
+    suppressClickUntil = 0;
+
+    pointer = e.pointerId;
+    startX = e.clientX;
+    startY = e.clientY;
+
+    timer = setTimeout(() => {
+
+      activated = true;
+
+      document.body.classList.toggle("code-reveal");
+
+      timer = null;
+
+    }, HOLD_TIME);
+
+  }, { passive:true });
+
+  window.addEventListener("pointermove", e => {
+
+    if (e.pointerId !== pointer) return;
+
+    const distance = Math.hypot(
+      e.clientX - startX,
+      e.clientY - startY
+    );
+
+    if (distance > MOVE_LIMIT){
+      cancelHold();
+    }
+
+  }, { passive:true });
+
+  window.addEventListener("pointerup", e => {
+
+    if (e.pointerId !== pointer) return;
+
+    if (activated){
+      suppressClickUntil = Date.now() + 500;
+    }
+
+    resetHold();
+
+  });
+
+  window.addEventListener("pointercancel", e => {
+
+    if (e.pointerId !== pointer) return;
+
+    resetHold();
+
+  });
+
+  codeView.addEventListener("click", e => {
+
+    if (activated || Date.now() < suppressClickUntil){
+
+      e.preventDefault();
+      e.stopImmediatePropagation();
+
+      suppressClickUntil = 0;
+
+    }
+
+  }, true);
+
+  codeView.addEventListener("contextmenu", e => {
+
+    if (e.target.closest(".code-line pre")){
+      e.preventDefault();
+    }
+
+  });
+
+  codeView.addEventListener("scroll", cancelHold, {
+    passive:true
+  });
+
+  window.addEventListener("blur", resetHold);
+
+})();
