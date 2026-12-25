@@ -646,7 +646,7 @@ function escapeHTML(text){
 })();
 
 
-/* CODE REVEAL — HOLD, REVEAL & ZOOM */
+/* CODE REVEAL — FREE FOCAL ZOOM */
 
 (function(){
 
@@ -657,16 +657,23 @@ function escapeHTML(text){
 
   let timer = null;
   let finger = null;
+
   let startX = 0;
   let startY = 0;
-  let zoomStartY = 0;
+
+  let lastX = 0;
+  let lastY = 0;
 
   let activated = false;
   let zooming = false;
+
   let suppressClickUntil = 0;
 
   let zoom = 1;
-  let frame = null;
+  let anchorRow = null;
+
+  let anchorX = 0;
+  let anchorY = 0;
 
   function setZoom(value){
 
@@ -675,17 +682,9 @@ function escapeHTML(text){
       Math.min(1, value)
     );
 
-    if (frame !== null) return;
-
-    frame = requestAnimationFrame(() => {
-
-      codeView.style.setProperty(
-        "--code-reveal-zoom", zoom
-      );
-
-      frame = null;
-
-    });
+    codeView.style.setProperty(
+      "--code-reveal-zoom", zoom
+    );
 
   }
 
@@ -703,6 +702,7 @@ function escapeHTML(text){
     finger = null;
     activated = false;
     zooming = false;
+    anchorRow = null;
 
   }
 
@@ -727,8 +727,14 @@ function escapeHTML(text){
     const touch = e.changedTouches[0];
 
     finger = touch.identifier;
+
     startX = touch.clientX;
     startY = touch.clientY;
+
+    lastX = startX;
+    lastY = startY;
+
+    anchorRow = e.target.closest(".code-line");
 
     timer = setTimeout(() => {
 
@@ -741,12 +747,27 @@ function escapeHTML(text){
       if (revealed){
 
         zooming = true;
-        zoomStartY = startY;
 
-      } else {
+        if (anchorRow){
+
+          const rect =
+            anchorRow.getBoundingClientRect();
+
+          anchorX =
+            (startX - rect.left) / zoom;
+
+          anchorY =
+            (startY - rect.top) / zoom;
+
+        }
+
+      }else{
 
         zooming = false;
+
         setZoom(1);
+
+        codeView.scrollLeft = 0;
 
       }
 
@@ -774,11 +795,45 @@ function escapeHTML(text){
 
       if (zooming){
 
-        const distance = touch.clientY - zoomStartY;
+        const deltaY =
+          touch.clientY - lastY;
 
-        setZoom(
-          1 - distance / ZOOM_DISTANCE
-        );
+        const nextZoom =
+          zoom - deltaY / ZOOM_DISTANCE;
+
+        setZoom(nextZoom);
+
+        if (
+          anchorRow &&
+          anchorRow.isConnected
+        ){
+
+          const rect =
+            anchorRow.getBoundingClientRect();
+
+          const focalX =
+            rect.left + anchorX * zoom;
+
+          const focalY =
+            rect.top + anchorY * zoom;
+
+          codeView.scrollLeft +=
+            focalX - touch.clientX;
+
+          codeView.scrollTop +=
+            focalY - touch.clientY;
+
+        }else{
+
+          codeView.scrollLeft -=
+            touch.clientX - lastX;
+
+        }
+
+        lastX = touch.clientX;
+        lastY = touch.clientY;
+
+        updateLineNumberTouchZones();
 
       }
 
@@ -860,4 +915,3 @@ function escapeHTML(text){
   window.addEventListener("blur", resetHold);
 
 })();
-
