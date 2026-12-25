@@ -393,3 +393,30 @@ body.code-reveal:not(.unified-mode)
   zoom:var(--code-reveal-zoom, 1);
 
 }
+
+/* CODE REVEAL — FREE ZOOM NAVIGATION */
+
+body.code-reveal:not(.unified-mode) #codeView{
+  overflow-x:auto !important;
+  overflow-anchor:none !important;
+  scrollbar-width:none;
+}
+
+body.code-reveal:not(.unified-mode)
+#codeView .code-line{
+  width:max-content !important;
+  min-width:100% !important;
+}
+
+body.code-reveal:not(.unified-mode)
+#codeView .code-line pre{
+  flex:0 0 auto !important;
+  width:max-content !important;
+  white-space:pre !important;
+
+  -webkit-mask-image:none !important;
+  mask-image:none !important;
+}
+
+
+
