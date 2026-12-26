@@ -46,8 +46,6 @@
     });
 
     // Read the live selection, even when the main app replaces its Set.
-    update();
-    setInterval(update, 80);
   }
 
   if (document.readyState === "loading") {
