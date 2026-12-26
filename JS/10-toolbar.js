@@ -55,6 +55,17 @@ function updateSelectedLineTools(){
 
   tools.classList.toggle("show-selected-tools", selectedLines.size > 0);
 
+const undoBtn = document.getElementById("replace-erase-undo-button");
+const redoBtn = document.getElementById("replace-erase-redo-button");
+
+if (undoBtn) {
+  undoBtn.style.visibility = selectedLines.size > 0 ? "hidden" : "";
+}
+
+if (redoBtn) {
+  redoBtn.style.visibility = selectedLines.size > 0 ? "hidden" : "";
+}
+
   const andBtn = tools.querySelector(".selected-and-btn");
   if (!andBtn) return;
 
