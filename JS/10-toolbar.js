@@ -66,6 +66,36 @@ if (redoBtn) {
   redoBtn.style.visibility = selectedLines.size > 0 ? "hidden" : "";
 }
 
+let copyBtn = document.getElementById("replace-erase-copy-button");
+
+if (!copyBtn) {
+  copyBtn = document.createElement("button");
+  copyBtn.id = "replace-erase-copy-button";
+  copyBtn.type = "button";
+  copyBtn.textContent = "COPY";
+
+  copyBtn.style.cssText = `
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 999999;
+    width: 88px;
+    height: 46px;
+    padding: 0;
+    border: 2px solid #fff;
+    border-radius: 6px;
+    color: #111;
+    background: #deded7;
+    font: 900 12px Arial, sans-serif;
+    box-shadow: 0 4px 0 rgba(0,0,0,.55);
+  `;
+
+  document.body.appendChild(copyBtn);
+}
+
+copyBtn.style.display =
+  selectedLines.size > 0 ? "block" : "none";
+
   const andBtn = tools.querySelector(".selected-and-btn");
   if (!andBtn) return;
 
