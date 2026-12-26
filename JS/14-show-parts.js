@@ -572,11 +572,18 @@ function renderCodeBlockHTML(text, blockIndex, collapsed = false){
   const rows = visibleLines.map(item => {
     const line = item.line;
     const lineNumber = item.index + 1;
+
+const displayNumber = currentParts
+  .slice(0, blockIndex)
+  .reduce((total, part) => {
+    return total + part.content.split("\n").length;
+  }, 0) + lineNumber;
+
     const key = `${blockIndex}:${lineNumber}`;
     const selected = selectedLines.has(key) ? " selected-line" : "";
 
     return `
-      <div class="code-line${selected}${/background(?:-color)?\\s*:/i.test(line) ? " color-background-line" : ""}" data-line="${lineNumber}">
+      <div class="code-line${selected}${/background(?:-color)?\\s*:/i.test(line) ? " color-background-line" : ""}" data-line="${displayNumber}">
         <button class="line-number-box" data-block="${blockIndex}" data-line="${lineNumber}" type="button">
           ${lineNumber}
         </button>
