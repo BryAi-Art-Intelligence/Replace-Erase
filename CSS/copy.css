@@ -1,0 +1,28 @@
+body.re-copy-active #replace-erase-undo-button,
+body.re-copy-active #replace-erase-redo-button {
+  display: none !important;
+}
+
+#replace-erase-copy-button {
+  display: none;
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 999999;
+  width: 88px;
+  min-height: 46px;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 6px;
+  color: #111;
+  background: #deded7;
+  font: 900 12px Arial, sans-serif;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, .55);
+  touch-action: manipulation;
+}
+
+body.re-copy-active #replace-erase-copy-button {
+  display: block;
+}
