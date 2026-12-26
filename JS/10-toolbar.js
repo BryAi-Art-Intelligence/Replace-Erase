@@ -55,6 +55,11 @@ function updateSelectedLineTools(){
 
   tools.classList.toggle("show-selected-tools", selectedLines.size > 0);
 
+document.body.classList.toggle(
+  "re-copy-active",
+  selectedLines.size > 0
+);
+
   const andBtn = tools.querySelector(".selected-and-btn");
   if (!andBtn) return;
 
