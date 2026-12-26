@@ -90,6 +90,48 @@ if (!copyBtn) {
     box-shadow: 0 4px 0 rgba(0,0,0,.55);
   `;
 
+copyBtn.addEventListener("pointerdown", e => {
+  e.stopPropagation();
+});
+
+copyBtn.addEventListener("click", async e => {
+  e.stopPropagation();
+
+  if (!selectedLines.size) return;
+
+  const groups = getSelectedLineGroups();
+  const output = [];
+
+  Object.keys(groups)
+    .map(Number)
+    .sort((a, b) => a - b)
+    .forEach(blockIndex => {
+      const part = currentParts[blockIndex];
+      if (!part) return;
+
+      const lines = part.content.split("\n");
+
+      groups[blockIndex].forEach(lineNumber => {
+        output.push(lines[lineNumber - 1]);
+      });
+    });
+
+  try {
+    await navigator.clipboard.writeText(
+      output.join("\n")
+    );
+
+    copyBtn.textContent = "COPIED";
+
+    setTimeout(() => {
+      copyBtn.textContent = "COPY";
+    }, 1200);
+
+  } catch (err) {
+    alert("Copy failed.");
+  }
+});
+
   document.body.appendChild(copyBtn);
 }
 
