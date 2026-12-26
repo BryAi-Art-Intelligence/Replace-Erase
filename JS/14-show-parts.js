@@ -583,7 +583,7 @@ const displayNumber = currentParts
     const selected = selectedLines.has(key) ? " selected-line" : "";
 
     return `
-      <div class="code-line${selected}${/background(?:-color)?\\s*:/i.test(line) ? " color-background-line" : ""}" data-line="${lineNumber}">">
+      <div class="code-line${selected}${/background(?:-color)?\\s*:/i.test(line) ? " color-background-line" : ""}" data-line="${lineNumber}">
         <button class="line-number-box" data-block="${blockIndex}" data-line="${lineNumber}" type="button">
                   ${displayNumber}
         </button>
