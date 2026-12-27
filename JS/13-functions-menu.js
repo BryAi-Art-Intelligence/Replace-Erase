@@ -342,10 +342,14 @@ function buildBrownIndexBar(){
   functionToggle.className = "function-menu-toggle";
   functionToggle.textContent = "FUNCTIONS";
 
-  const labellessToggle = document.createElement("button");
-  labellessToggle.type = "button";
-  labellessToggle.className = "function-menu-toggle";
-  labellessToggle.textContent = "LABELLESS";
+  const labellessToggle = document.createElement("input");
+labellessToggle.type = "search";
+labellessToggle.className = "function-menu-toggle";
+labellessToggle.id = "codeSearch";
+labellessToggle.placeholder = "SEARCH";
+labellessToggle.autocomplete = "off";
+labellessToggle.autocapitalize = "none";
+labellessToggle.spellcheck = false;
 
   const functionMenu = document.createElement("div");
   functionMenu.className = "brown-index-menu function-list";
@@ -415,12 +419,7 @@ function buildBrownIndexBar(){
     wrap.classList.remove("open-labelless-menu");
   });
 
-  labellessToggle.addEventListener("click", e => {
-    e.stopPropagation();
-    wrap.classList.toggle("open-labelless-menu");
-    wrap.classList.remove("open-function-menu");
-  });
-
+  
   wrap.appendChild(functionToggle);
   wrap.appendChild(labellessToggle);
   wrap.appendChild(functionMenu);
@@ -469,7 +468,24 @@ function injectCollapsedStyles(){
   letter-spacing:.08em;
   cursor:pointer;
 }
+#codeSearch{
+  width:100px;
+  min-width:0;
+  box-sizing:border-box;
+  background:#402A1C;
+  color:#ffd6aa;
+  font-size:16px;
+  text-align:center;
+  outline:none;
+  -webkit-appearance:none;
+  appearance:none;
+}
 
+#codeSearch::placeholder{
+  color:#ffd6aa;
+  font-size:11px;
+  opacity:1;
+}
 .brown-index-menu{
   display:none;
   width:100%;
