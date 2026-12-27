@@ -447,10 +447,14 @@ function buildBrownIndexBar(){
   functionToggle.className = 'function-menu-toggle';
 functionToggle.textContent = 'rename\n& arrange';
 functionToggle.style.whiteSpace = 'pre-line';
-  const labellessToggle = document.createElement('button');
-  labellessToggle.type = 'button';
-  labellessToggle.className = 'function-menu-toggle';
-  labellessToggle.textContent = 'LABELLESS';
+ const labellessToggle = document.createElement('input');
+labellessToggle.type = 'search';
+labellessToggle.className = 'function-menu-toggle';
+labellessToggle.id = 'codeSearch';
+labellessToggle.placeholder = 'SEARCH';
+labellessToggle.autocomplete = 'off';
+labellessToggle.autocapitalize = 'none';
+labellessToggle.spellcheck = false;
   const functionMenu = document.createElement('div');
   functionMenu.className = 'brown-index-menu function-list';
   const labellessMenu = document.createElement('div');
@@ -546,14 +550,7 @@ functionToggle.style.color = '#FFCC33';
 
   }
 });
-  labellessToggle.addEventListener('click', e => {
-    e.stopPropagation();
-    rememberBrownMenuScroll();
-    wrap.classList.toggle('open-labelless-menu');
-    wrap.classList.remove('open-function-menu');
-    restoreBrownMenuScroll();
-    requestAnimationFrame(updateBrownMenuFade);
-  });
+
   const hazeLayer = document.createElement('div');
 hazeLayer.className = 'brown-haze-layer';
 wrap.appendChild(hazeLayer);
@@ -1230,6 +1227,49 @@ body > .brown-index-wrap.open-function-menu
 
     body.unified-mode > .brown-index-wrap.brown-letter-mode {
       display: none !important;
+    }
+
+  `;
+
+  document.head.appendChild(style);
+
+})();
+
+/* REPLACE & ERASE — SEARCH FIELD */
+
+(function(){
+
+  const style = document.createElement('style');
+
+  style.textContent = `
+
+    body > .brown-index-wrap #codeSearch {
+
+      background:#402A1C !important;
+      color:#ffd6aa !important;
+
+      font-size:16px !important;
+      text-align:center !important;
+
+      box-sizing:border-box !important;
+      outline:none !important;
+
+      transform:none !important;
+      -webkit-appearance:none !important;
+      appearance:none !important;
+
+      touch-action:auto !important;
+      user-select:text !important;
+      -webkit-user-select:text !important;
+
+    }
+
+    #codeSearch::placeholder {
+
+      color:#ffd6aa;
+      font-size:10px;
+      opacity:1;
+
     }
 
   `;
