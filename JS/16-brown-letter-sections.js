@@ -1325,7 +1325,7 @@ body > .brown-index-wrap.open-function-menu
       '(prefers-reduced-motion: reduce)'
     ).matches) return;
 
-    squares.forEach((square, index) => {
+squares.reverse().forEach((square, index) => {
 
       const originalStyle = getComputedStyle(square);
 
