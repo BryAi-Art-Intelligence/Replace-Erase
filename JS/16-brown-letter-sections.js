@@ -1239,44 +1239,53 @@ body > .brown-index-wrap.open-function-menu
 
 (function(){
 
- body > .brown-index-wrap #codeSearch {
+  const style = document.createElement('style');
 
-  width:88px !important;
-  min-width:88px !important;
-  height:28px !important;
-  min-height:28px !important;
+  style.textContent = `
 
-  border-radius:6px !important;
-  align-self:flex-end !important;
-  padding:0 4px !important;
-  margin-top:auto !important;
-  order:5 !important;
+    body > .brown-index-wrap #codeSearch {
 
-  background:#d2cec6 !important;
-  color:#625c54 !important;
-  border:2px solid #f8f7f4 !important;
-  box-shadow:0 3px 0 rgba(0,0,0,.18) !important;
+      display:block !important;
+      flex:0 0 auto !important;
 
-  font-size:16px !important;
-  text-align:center !important;
+      width:88px !important;
+      min-width:88px !important;
 
-  box-sizing:border-box !important;
-  outline:none !important;
+      height:28px !important;
+      min-height:28px !important;
 
-  transform:none !important;
-  -webkit-appearance:none !important;
-  appearance:none !important;
+      border-radius:6px !important;
+      align-self:flex-end !important;
+      padding:0 4px !important;
+      order:5 !important;
 
-  touch-action:auto !important;
-  user-select:text !important;
-  -webkit-user-select:text !important;
+      background:#d2cec6 !important;
+      color:#625c54 !important;
 
-}
-#codeSearch::placeholder {
-  color:#625c54 !important;
-  font-size:10px;
-  opacity:1 !important;
-}
+      border:2px solid #f8f7f4 !important;
+      box-shadow:0 3px 0 rgba(0,0,0,.18) !important;
+
+      font-size:16px !important;
+      text-align:center !important;
+
+      box-sizing:border-box !important;
+      outline:none !important;
+
+      transform:none !important;
+      -webkit-appearance:none !important;
+      appearance:none !important;
+
+      touch-action:auto !important;
+      user-select:text !important;
+      -webkit-user-select:text !important;
+
+    }
+
+    #codeSearch::placeholder {
+      color:#625c54 !important;
+      font-size:10px;
+      opacity:1 !important;
+    }
 
   `;
 
