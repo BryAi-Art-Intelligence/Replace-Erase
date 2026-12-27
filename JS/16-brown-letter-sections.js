@@ -1325,7 +1325,12 @@ body > .brown-index-wrap.open-function-menu
       '(prefers-reduced-motion: reduce)'
     ).matches) return;
 
-squares.reverse().forEach((square, index) => {
+for (let i = squares.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [squares[i], squares[j]] = [squares[j], squares[i]];
+}
+
+squares.forEach((square, index) => {
 
       const originalStyle = getComputedStyle(square);
 
