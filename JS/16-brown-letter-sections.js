@@ -1286,3 +1286,113 @@ box-shadow:0 3px 0 rgba(0,0,0,.18) !important;
   document.head.appendChild(style);
 
 })();
+
+/* =========================================
+   REPLACE & ERASE — STARTUP COLOR REVEAL
+   ========================================= */
+
+(function(){
+
+  let startupPlayed = false;
+
+  const previousBuild = buildBrownIndexBar;
+
+  buildBrownIndexBar = function(){
+
+    previousBuild.apply(this, arguments);
+
+    if (startupPlayed) return;
+
+    if (document.body.classList.contains(
+      'unified-mode'
+    )) return;
+
+    const squares = [...document.querySelectorAll(
+      '.function-list .brown-letter-title:not(:disabled)'
+    )];
+
+    if (!squares.length) return;
+
+    startupPlayed = true;
+
+    if (window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches) return;
+
+    squares.forEach((square, index) => {
+
+      const originalStyle = getComputedStyle(square);
+
+      const colors = {
+
+        background: originalStyle.backgroundColor,
+        border: originalStyle.borderColor,
+        text: originalStyle.color,
+        opacity: originalStyle.opacity
+
+      };
+
+      const overlay = document.createElement('span');
+
+      Object.assign(overlay.style, {
+
+        position: 'absolute',
+        inset: '-2px',
+        display: 'grid',
+        placeItems: 'center',
+        boxSizing: 'border-box',
+
+        background: '#514942',
+        border: '2px solid #625b54',
+        borderRadius: '8px',
+        color: '#928981',
+
+        font: 'inherit',
+        pointerEvents: 'none',
+        zIndex: '2'
+
+      });
+
+      overlay.textContent = square.textContent;
+
+      square.appendChild(overlay);
+
+      square.animate([
+
+        { opacity: .65 },
+        { opacity: colors.opacity }
+
+      ], {
+
+        duration: 350,
+        delay: 200 + index * 110,
+        easing: 'ease-out',
+        fill: 'backwards'
+
+      });
+
+      const reveal = overlay.animate([
+
+        { opacity: 1 },
+        { opacity: 0 }
+
+      ], {
+
+        duration: 350,
+        delay: 200 + index * 110,
+        easing: 'ease-out',
+        fill: 'both'
+
+      });
+
+      reveal.onfinish = () => {
+
+        overlay.remove();
+
+      };
+
+    });
+
+  };
+
+})();
