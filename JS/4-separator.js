@@ -130,3 +130,65 @@ function splitCode(text){
 
   return parts;
 }
+
+// Multiple paste mode — paste at the bottom of 2-start-page.js
+(() => {
+  let collecting = false;
+  let queue = [];
+  let opening = false;
+  const originalBuild = buildStartUI;
+  const originalLoad = beginCodeLoad;
+  const originalSplit = splitCode;
+
+  buildStartUI = function (...args) {
+    collecting = false;
+    queue = [];
+    opening = false;
+    return originalBuild.apply(this, args);
+  };
+
+  beginCodeLoad = function (text) {
+    if (opening) return;
+    if (!collecting) {
+      opening = true;
+      return originalLoad(text);
+    }
+    if (!String(text).trim()) return;
+    queue.push(String(text));
+    if (pasteBox) pasteBox.textContent = '';
+    const hint = stack.querySelector('.paste-hint');
+    if (hint) hint.textContent = `${queue.length} collected — tap & when done`;
+  };
+
+  document.addEventListener('click', function (event) {
+    const amp = event.target.closest('.ghost-amp');
+    if (!amp || !stack.contains(amp) || opening) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    const hint = stack.querySelector('.paste-hint');
+    if (!collecting) {
+      collecting = true;
+      amp.textContent = '&';
+      if (hint) hint.textContent = 'Paste multiple parts — tap & when done';
+      return;
+    }
+    collecting = false;
+    amp.textContent = 'and';
+    if (!queue.length) {
+      if (hint) hint.textContent = 'Tap here, then paste code or picture';
+      return;
+    }
+    const batch = queue.slice();
+    queue = [];
+    opening = true;
+    const combined = batch.join('\n\n');
+    // The existing loader calls splitCode after its fade animation.
+    // Intercept that one call and split each original paste independently.
+    splitCode = function (text) {
+      if (text !== combined) return originalSplit(text);
+      splitCode = originalSplit;
+      return batch.flatMap(part => originalSplit(part));
+    };
+    originalLoad(combined);
+  }, true);
+})();
