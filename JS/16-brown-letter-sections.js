@@ -1277,3 +1277,40 @@ body > .brown-index-wrap.open-function-menu
   document.head.appendChild(style);
 
 })();
+
+/* SEARCH FIELD — BOTTOM RECTANGLE */
+
+(function(){
+
+  const style = document.createElement('style');
+
+  style.textContent = `
+
+    body > .brown-index-wrap #codeSearch {
+
+      position:fixed !important;
+
+      top:auto !important;
+      bottom:105px !important;
+      right:18px !important;
+      left:auto !important;
+
+      width:88px !important;
+      min-width:88px !important;
+      height:30px !important;
+
+      border-radius:5px !important;
+      padding:4px 6px !important;
+
+      background:#402A1C !important;
+
+      transform:none !important;
+      z-index:1001 !important;
+
+    }
+
+  `;
+
+  document.head.appendChild(style);
+
+})();
