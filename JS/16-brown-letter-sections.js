@@ -1270,16 +1270,9 @@ box-shadow:0 3px 0 rgba(0,0,0,.18) !important;
 
 #codeSearch::placeholder {
   color:#625c54 !important;
+  font-size:10px;
   opacity:1 !important;
 }
-
-    #codeSearch::placeholder {
-
-      color:#ffd6aa;
-      font-size:10px;
-      opacity:1;
-
-    }
 
   `;
 
