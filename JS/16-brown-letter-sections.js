@@ -1245,7 +1245,11 @@ body > .brown-index-wrap.open-function-menu
 
     body > .brown-index-wrap #codeSearch {
 
-      background:#402A1C !important;
+background:#d2cec6 !important;
+color:#625c54 !important;
+border:2px solid #f8f7f4 !important;
+box-shadow:0 3px 0 rgba(0,0,0,.18) !important;
+
       color:#ffd6aa !important;
 
       font-size:16px !important;
@@ -1264,48 +1268,16 @@ body > .brown-index-wrap.open-function-menu
 
     }
 
+#codeSearch::placeholder {
+  color:#625c54 !important;
+  opacity:1 !important;
+}
+
     #codeSearch::placeholder {
 
       color:#ffd6aa;
       font-size:10px;
       opacity:1;
-
-    }
-
-  `;
-
-  document.head.appendChild(style);
-
-})();
-
-/* SEARCH FIELD — BOTTOM RECTANGLE */
-
-(function(){
-
-  const style = document.createElement('style');
-
-  style.textContent = `
-
-    body > .brown-index-wrap #codeSearch {
-
-      position:fixed !important;
-
-      top:auto !important;
-      bottom:105px !important;
-      right:18px !important;
-      left:auto !important;
-
-      width:88px !important;
-      min-width:88px !important;
-      height:30px !important;
-
-      border-radius:5px !important;
-      padding:4px 6px !important;
-
-      background:#402A1C !important;
-
-      transform:none !important;
-      z-index:1001 !important;
 
     }
 
