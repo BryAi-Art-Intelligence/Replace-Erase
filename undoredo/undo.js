@@ -123,6 +123,11 @@ button.disabled =
   !window.RESearchActive?.() &&
   !window.ReplaceEraseHistory.canUndo();
       button.style.opacity = button.disabled ? "0.42" : "1";
+      button.textContent = window.RESearchActive?.()
+  ? "↑" : "Undo";
+
+button.style.fontSize = window.RESearchActive?.()
+  ? "24px" : "12px";
     });
 
     window.ReplaceEraseHistory.update();
