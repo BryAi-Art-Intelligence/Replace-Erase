@@ -1279,3 +1279,27 @@ const button = document.getElementById(
   document.head.appendChild(style);
 
 })();
+
+/* INDEPENDENT RENAME — VISIBILITY FIX */
+
+(function(){
+
+  const style = document.createElement('style');
+
+  style.textContent = `
+
+    body:not(.unified-mode) > #independentRenameButton {
+
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      pointer-events: auto !important;
+      z-index: 9999 !important;
+
+    }
+
+  `;
+
+  document.head.appendChild(style);
+
+})();
