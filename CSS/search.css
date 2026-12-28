@@ -50,13 +50,13 @@ body > .brown-index-wrap #codeSearch {
 /* SEARCH — SOFT BACKGROUND PULSE */
 
 #codeView .search-match > :first-child {
-  animation: searchNumberBlink 2s ease-in-out infinite;
+  animation: searchNumberBlink 3s ease-in-out infinite;
 }
 
-@keyframes searchNumberBlink {
+ @keyframes searchNumberBlink {
 
   0%, 100% {
-    background-color: transparent;
+    background-color: rgba(62,40,26,0.25);
   }
 
   50% {
