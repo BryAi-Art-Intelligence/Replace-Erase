@@ -21,7 +21,7 @@ document.addEventListener('keydown', function(e){
 
   let activeMatch = null;
 
-  document.addEventListener('input', function(e){
+document.addEventListener('focusout', function(e){
 
     if(e.target.id !== 'codeSearch') return;
 
@@ -91,8 +91,8 @@ document.addEventListener('keydown', function(e){
     search.value = '';
 
     search.dispatchEvent(
-      new Event('input', { bubbles:true })
-    );
+  new Event('focusout', { bubbles:true })
+);
 
     search.blur();
 
