@@ -1248,7 +1248,7 @@ body > .brown-index-wrap.open-function-menu
       display:block !important;
       flex:0 0 auto !important;
 position:relative !important;
-top: -10px !important;
+
 z-index:0 !important;
       width:88px !important;
       min-width:88px !important;
