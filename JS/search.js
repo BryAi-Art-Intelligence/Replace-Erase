@@ -66,7 +66,7 @@ document.addEventListener('focusout', function(e){
 
 (function(){
 
-  document.addEventListener('click', function(e){
+document.addEventListener('pointerdown', function(e){
 
     const search = document.getElementById('codeSearch');
 
