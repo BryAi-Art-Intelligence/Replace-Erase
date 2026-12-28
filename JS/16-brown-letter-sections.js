@@ -334,20 +334,7 @@ body > .brown-index-wrap .brown-index-chip {
   font-size:9px !important;
   padding:7px 3px !important;
 }
-body > .brown-index-wrap.brown-letter-mode::after {
-  content:"";
-  position:absolute;
-  left:0;
-  right:0;
-  bottom:0;
-  height:58px;
-  background:transparent;
-  opacity:0;
-  pointer-events:none;
-  transition:opacity .2s ease;
-  z-index:5;
-}
-body > .brown-index-wrap.brown-letter-mode.brown-has-more::after { opacity:1; }
+
 body > .brown-index-wrap.brown-has-more .brown-index-menu {
   -webkit-mask-image:linear-gradient(to bottom,black 0%,black calc(100% - 55px),transparent 100%);
   mask-image:linear-gradient(to bottom,black 0%,black calc(100% - 55px),transparent 100%);
