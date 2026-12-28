@@ -47,7 +47,7 @@ body > .brown-index-wrap #codeSearch {
   opacity:1 !important;
 }
 
-/* SEARCH — SOFT NUMBER PULSE */
+/* SEARCH — SOFT BACKGROUND PULSE */
 
 #codeView .search-match > :first-child {
   animation: searchNumberBlink 2s ease-in-out infinite;
@@ -56,13 +56,11 @@ body > .brown-index-wrap #codeSearch {
 @keyframes searchNumberBlink {
 
   0%, 100% {
-    background: rgba(62,40,26,0.08);
-    color: #625c54;
+    background-color: transparent;
   }
 
   50% {
-    background: rgba(62,40,26,0.45);
-    color: #ffd6aa;
+    background-color: rgba(62,40,26,0.45);
   }
 
 }
