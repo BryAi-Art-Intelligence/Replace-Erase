@@ -47,22 +47,22 @@ body > .brown-index-wrap #codeSearch {
   opacity:1 !important;
 }
 
-/* SEARCH — BLINK MATCHING NUMBER */
+/* SEARCH — SOFT NUMBER PULSE */
 
 #codeView .search-match > :first-child {
-  animation: searchNumberBlink 0.8s infinite;
+  animation: searchNumberBlink 2s ease-in-out infinite;
 }
 
 @keyframes searchNumberBlink {
 
   0%, 100% {
-    color: #ffd6aa;
-    background: #3e281a;
+    background: rgba(62,40,26,0.08);
+    color: #625c54;
   }
 
   50% {
-    color: #3e281a;
-    background: transparent;
+    background: rgba(62,40,26,0.45);
+    color: #ffd6aa;
   }
 
 }
