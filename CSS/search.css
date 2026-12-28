@@ -46,3 +46,23 @@ body > .brown-index-wrap #codeSearch {
   font-size:16px;
   opacity:1 !important;
 }
+
+/* SEARCH — BLINK MATCHING NUMBER */
+
+#codeView .search-match > :first-child {
+  animation: searchNumberBlink 0.8s infinite;
+}
+
+@keyframes searchNumberBlink {
+
+  0%, 100% {
+    color: #ffd6aa;
+    background: #3e281a;
+  }
+
+  50% {
+    color: #3e281a;
+    background: transparent;
+  }
+
+}
