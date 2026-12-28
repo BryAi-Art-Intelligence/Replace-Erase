@@ -91,7 +91,11 @@ document.addEventListener('keydown', function(e){
 
 (function(){
 
-document.addEventListener('pointerdown', function(e){
+  let blockSearchClick = false;
+
+  document.addEventListener('pointerdown', function(e){
+
+    blockSearchClick = false;
 
     const search = document.getElementById('codeSearch');
 
@@ -113,13 +117,29 @@ document.addEventListener('pointerdown', function(e){
     e.preventDefault();
     e.stopImmediatePropagation();
 
+    blockSearchClick = tappedSearch;
+
     search.value = '';
+    search.blur();
 
     search.dispatchEvent(
-  new Event('focusout', { bubbles:true })
-);
+      new Event('focusout', { bubbles:true })
+    );
 
-    search.blur();
+  }, true);
+
+  document.addEventListener('click', function(e){
+
+    if(!blockSearchClick) return;
+
+    blockSearchClick = false;
+
+    if(e.target.id !== 'codeSearch') return;
+
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    e.target.blur();
 
   }, true);
 
