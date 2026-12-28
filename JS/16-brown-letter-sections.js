@@ -179,7 +179,7 @@ body > .brown-index-wrap.brown-letter-mode {
   background:transparent !important;
   left:auto !important;
   right:18px !important;
-  top:165px !important;
+  top:30px !important;
 bottom:45px !important;
   transform:none !important;
   box-sizing:border-box !important;
