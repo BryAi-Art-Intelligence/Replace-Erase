@@ -107,7 +107,21 @@ document.addEventListener('keydown', function(e){
 
     const number = match.firstElementChild;
 
-    const tappedSearch = e.target === search;
+const rect = search.getBoundingClientRect();
+
+const tappedSearch =
+  e.clientX >= rect.left &&
+  e.clientX <= rect.right &&
+  e.clientY >= rect.top &&
+  e.clientY <= rect.bottom;
+
+if(tappedSearch){
+  search.readOnly = true;
+
+  setTimeout(function(){
+    search.readOnly = false;
+  }, 400);
+}
 
     const tappedNumber = number &&
       number.contains(e.target);
