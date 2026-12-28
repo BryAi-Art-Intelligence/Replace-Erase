@@ -108,13 +108,20 @@ button.setAttribute("aria-label", "Undo last action");
     button.style.display = "none";
 
     button.addEventListener("click", function () {
-      window.ReplaceEraseHistory.undo();
+if(window.RESearchActive?.()){
+  window.RESearchMove(-1);
+  return;
+}
+
+window.ReplaceEraseHistory.undo();
     });
 
     document.body.appendChild(button);
 
     window.ReplaceEraseHistory.onUpdate(function () {
-      button.disabled = !window.ReplaceEraseHistory.canUndo();
+button.disabled =
+  !window.RESearchActive?.() &&
+  !window.ReplaceEraseHistory.canUndo();
       button.style.opacity = button.disabled ? "0.42" : "1";
     });
 
