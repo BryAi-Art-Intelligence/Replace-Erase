@@ -224,13 +224,21 @@ body > .brown-index-wrap .function-menu-toggle {
   overflow-wrap:anywhere !important;
   white-space:normal !important;
   }
-  body > .brown-index-wrap .function-menu-toggle:first-of-type {
-  transform:perspective(500px) rotateX(-8deg) rotateY(-10deg) rotateZ(3deg) scale(1.65) !important;
-  transform-origin:center center !important;
 
-  -webkit-transform:perspective(500px) rotateX(-8deg) rotateY(-10deg) rotateZ(3deg) scale(1.65) !important;
-  -webkit-transform-origin:center center !important;
+body > .brown-index-wrap .function-menu-toggle:first-of-type {
+  transform:none !important;
+  background:#d0cdc4 !important;
+  color:#625f58;
+  border:2px solid #faf9f5 !important;
+  border-radius:6px !important;
+  box-shadow:0 3px 0 #aaa8a0 !important;
+  font-size:11px !important;
+  font-weight:900 !important;
+  letter-spacing:1.5px !important;
+  padding:8px 3px !important;
+  white-space:nowrap !important;
 }
+
 body > .brown-index-wrap .brown-index-menu {
   display:none !important;
 width:100% !important;
@@ -380,11 +388,6 @@ body > .brown-index-wrap .function-menu-toggle {
   z-index:1;
 }
 
-/* BROWN GLOW — RENAME & ARRANGE + LABELLESS */
-body > .brown-index-wrap .function-menu-toggle {
-  box-shadow:0 0 10px rgba(62,40,26,.45) !important;
-}
-
 `;
   document.head.appendChild(style);
 }
@@ -432,8 +435,10 @@ function buildBrownIndexBar(){
   const functionToggle = document.createElement('button');
   functionToggle.type = 'button';
   functionToggle.className = 'function-menu-toggle';
-functionToggle.textContent = 'rename\n& arrange';
-functionToggle.style.whiteSpace = 'pre-line';
+
+functionToggle.textContent = 'RENAME';
+functionToggle.style.whiteSpace = 'nowrap';
+
  const labellessToggle = document.createElement('input');
 labellessToggle.type = 'search';
 labellessToggle.className = 'function-menu-toggle';
