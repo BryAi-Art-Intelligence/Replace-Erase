@@ -116,6 +116,11 @@ button.disabled =
   !window.RESearchActive?.() &&
   !window.ReplaceEraseHistory.canRedo();
       button.style.opacity = button.disabled ? "0.42" : "1";
+      button.textContent = window.RESearchActive?.()
+  ? "↓" : "Redo";
+
+button.style.fontSize = window.RESearchActive?.()
+  ? "24px" : "12px";
     });
 
     window.ReplaceEraseHistory.update();
