@@ -109,7 +109,7 @@ button.setAttribute("aria-label", "Undo last action");
 
     button.addEventListener("click", function () {
 if(window.RESearchActive?.()){
-  window.RESearchMove(-1);
+  window.RESearchMove(1);
   return;
 }
 
@@ -124,7 +124,7 @@ button.disabled =
   !window.ReplaceEraseHistory.canUndo();
       button.style.opacity = button.disabled ? "0.42" : "1";
       button.textContent = window.RESearchActive?.()
-  ? "↑" : "Undo";
+  ? "↓" : "Undo";
 
 button.style.fontSize = window.RESearchActive?.()
   ? "24px" : "12px";
