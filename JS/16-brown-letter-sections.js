@@ -1273,7 +1273,7 @@ z-index:0 !important;
       box-sizing:border-box !important;
       outline:none !important;
 
-transform:translateY(-20px) !important;
+transform:translate(5px, -20px);
       -webkit-appearance:none !important;
       appearance:none !important;
 
