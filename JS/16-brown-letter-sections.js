@@ -341,7 +341,7 @@ body > .brown-index-wrap.brown-letter-mode::after {
   right:0;
   bottom:0;
   height:58px;
-  background:linear-gradient(to bottom,transparent 0%,rgba(255,255,255,.08) 35%,rgba(255,255,255,.65) 100%);
+  background:transparent;
   opacity:0;
   pointer-events:none;
   transition:opacity .2s ease;
