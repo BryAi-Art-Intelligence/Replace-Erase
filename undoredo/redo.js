@@ -101,13 +101,20 @@ button.textContent = "Redo";
     button.style.display = "none";
 
     button.addEventListener("click", function () {
-      window.ReplaceEraseHistory.redo();
+if(window.RESearchActive?.()){
+  window.RESearchMove(1);
+  return;
+}
+
+window.ReplaceEraseHistory.redo();
     });
 
     document.body.appendChild(button);
 
     window.ReplaceEraseHistory.onUpdate(function () {
-      button.disabled = !window.ReplaceEraseHistory.canRedo();
+button.disabled =
+  !window.RESearchActive?.() &&
+  !window.ReplaceEraseHistory.canRedo();
       button.style.opacity = button.disabled ? "0.42" : "1";
     });
 
