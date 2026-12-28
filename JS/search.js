@@ -61,3 +61,41 @@ document.addEventListener('keydown', function(e){
   });
 
 })();
+
+/* SEARCH — TAP TO RESET */
+
+(function(){
+
+  document.addEventListener('click', function(e){
+
+    const search = document.getElementById('codeSearch');
+
+    const match = document.querySelector(
+      '#codeView .search-match'
+    );
+
+    if(!search || !match) return;
+
+    const number = match.firstElementChild;
+
+    const tappedSearch = e.target === search;
+
+    const tappedNumber = number &&
+      number.contains(e.target);
+
+    if(!tappedSearch && !tappedNumber) return;
+
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    search.value = '';
+
+    search.dispatchEvent(
+      new Event('input', { bubbles:true })
+    );
+
+    search.blur();
+
+  }, true);
+
+})();
