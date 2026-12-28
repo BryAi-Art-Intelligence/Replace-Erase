@@ -15,48 +15,73 @@ document.addEventListener('keydown', function(e){
 
 }, true);
 
-/* SEARCH CODE — JUMP TO MATCH */
+/* SEARCH CODE — MATCH NAVIGATION */
 
 (function(){
 
-  let activeMatch = null;
+  let matches = [];
+  let currentIndex = 0;
 
-document.addEventListener('focusout', function(e){
+  function showMatch(){
+
+    document.querySelectorAll('#codeView .search-match')
+      .forEach(line => line.classList.remove('search-match'));
+
+    const line = matches[currentIndex];
+
+    if(!line) return;
+
+    line.classList.add('search-match');
+
+    line.scrollIntoView({
+      behavior:'smooth',
+      block:'center',
+      inline:'nearest'
+    });
+
+  }
+
+  window.RESearchActive = function(){
+    return matches.length > 0;
+  };
+
+  window.RESearchMove = function(direction){
+
+    if(!matches.length) return;
+
+    currentIndex =
+      (currentIndex + direction + matches.length)
+      % matches.length;
+
+    showMatch();
+
+  };
+
+  document.addEventListener('focusout', function(e){
 
     if(e.target.id !== 'codeSearch') return;
 
     const query = e.target.value.trim().toLowerCase();
 
-    if(activeMatch){
-      activeMatch.classList.remove('search-match');
-      activeMatch = null;
-    }
+    matches = [];
+    currentIndex = 0;
 
-    if(!query) return;
+    document.querySelectorAll('#codeView .search-match')
+      .forEach(line => line.classList.remove('search-match'));
 
-    const lines = document.querySelectorAll(
-      '#codeView .code-line'
-    );
+    if(query){
 
-    for(const line of lines){
+      matches = Array.from(
+        document.querySelectorAll('#codeView .code-line')
+      ).filter(line =>
+        line.textContent.toLowerCase().includes(query)
+      );
 
-      if(line.textContent.toLowerCase().includes(query)){
-
-        activeMatch = line;
-
-        line.classList.add('search-match');
-
-        line.scrollIntoView({
-          behavior:'smooth',
-          block:'center',
-          inline:'nearest'
-        });
-
-        break;
-
-      }
+      showMatch();
 
     }
+
+    window.ReplaceEraseHistory.update();
 
   });
 
