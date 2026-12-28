@@ -428,6 +428,7 @@ function updateBrownHaze(){
 }
 function buildBrownIndexBar(){
   document.querySelectorAll('.brown-index-wrap').forEach(el => el.remove());
+document.getElementById('independentRenameButton')?.remove();
   if (!currentParts.length) return;
   installRightBrownMenuStyles();
   const wrap = document.createElement('div');
@@ -546,7 +547,8 @@ functionToggle.style.color = '#FFCC33';
   const hazeLayer = document.createElement('div');
 hazeLayer.className = 'brown-haze-layer';
 wrap.appendChild(hazeLayer);
-  wrap.appendChild(functionToggle);
+functionToggle.id = 'independentRenameButton';
+document.body.appendChild(functionToggle);
   wrap.appendChild(labellessToggle);
   wrap.appendChild(functionMenu);
   wrap.appendChild(labellessMenu);
@@ -751,9 +753,7 @@ function updateBrownLetterSelection(){
     if (!wrap) return;
 
     const menu = wrap.querySelector('.function-list');
-    const labelless = wrap.querySelectorAll(
-      '.function-menu-toggle'
-    )[1];
+const labelless = wrap.querySelector('#codeSearch');
 
     if (!menu || !labelless) return;
 
@@ -1042,9 +1042,9 @@ body > .brown-index-wrap.open-function-menu
       return;
     }
 
-    const button = document.querySelector(
-      ".brown-index-wrap .function-menu-toggle"
-    );
+const button = document.getElementById(
+  "independentRenameButton"
+);
 
     if (button) {
       button.style.color = "#FFCC33";
@@ -1227,3 +1227,55 @@ body > .brown-index-wrap.open-function-menu
 
 })();
 
+
+/* REPLACE & ERASE — INDEPENDENT RENAME BUTTON */
+
+(function(){
+
+  const style = document.createElement('style');
+  style.id = 'independent-rename-style';
+
+  style.textContent = `
+
+    #independentRenameButton {
+
+      position: fixed !important;
+
+      top: 35px !important;
+      right: 18px !important;
+
+      width: 72px !important;
+      height: 32px !important;
+
+      background: #d0cdc4 !important;
+      color: #625f58;
+      border: 2px solid #faf9f5 !important;
+      border-radius: 6px !important;
+      box-shadow: 0 3px 0 #aaa8a0 !important;
+
+      font-size: 11px !important;
+      font-weight: 900 !important;
+      letter-spacing: 1.5px !important;
+
+      padding: 0 !important;
+      margin: 0 !important;
+
+      transform: none !important;
+      white-space: nowrap !important;
+
+      z-index: 1001 !important;
+
+      cursor: pointer;
+      touch-action: manipulation;
+
+    }
+
+    body.unified-mode #independentRenameButton {
+      display: none !important;
+    }
+
+  `;
+
+  document.head.appendChild(style);
+
+})();
