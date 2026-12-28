@@ -1285,7 +1285,7 @@ transform:translateY(-18px) translateX(5px) !important;
 
     #codeSearch::placeholder {
       color:#625c54 !important;
-      font-size:10px;
+      font-size:16px;
       opacity:1 !important;
     }
 
