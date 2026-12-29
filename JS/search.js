@@ -126,10 +126,14 @@ if(tappedSearch){
     const tappedNumber = number &&
       number.contains(e.target);
 
-    if(!tappedSearch && !tappedNumber) return;
+if(!tappedSearch && !tappedNumber) return;
 
-    e.preventDefault();
-    e.stopImmediatePropagation();
+if(tappedSearch){
+
+  e.preventDefault();
+  e.stopImmediatePropagation();
+
+}
 
     blockSearchClick = tappedSearch;
 
