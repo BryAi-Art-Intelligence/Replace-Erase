@@ -53,14 +53,14 @@ body > .brown-index-wrap #codeSearch {
   animation: searchNumberBlink 3s ease-in-out infinite;
 }
 
- @keyframes searchNumberBlink {
+@keyframes searchNumberBlink {
 
   0%, 100% {
-    background-color: rgba(62,40,26,0.25);
+    background-color: rgba(62,40,26,0.45);
   }
 
   50% {
-    background-color: rgba(62,40,26,0.45);
+    background-color: rgba(62,40,26,0.25);
   }
 
 }
