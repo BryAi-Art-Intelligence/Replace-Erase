@@ -79,7 +79,7 @@ pasteHint.textContent = "Tap here, then paste code or picture";
 
 pasteBox.id = "startPasteBox";
 pasteBox.className = "start-paste-box";
-pasteBox.contentEditable = "true";
+pasteBox.contentEditable = "plaintext-only";
 pasteBox.setAttribute("role", "textbox");
 pasteBox.setAttribute("aria-label", "Paste code or picture");
 
@@ -157,38 +157,46 @@ async function handleWholeScreenPaste(e) {
 
 function handlePasteBoxPaste(event) {
 
+  // Always block native clipboard insertion.
+  event.preventDefault();
+  event.stopPropagation();
 
-  const item = [...(event.clipboardData?.items || [])]
+  const clipboard = event.clipboardData;
+
+  if (!clipboard) return;
+
+  // Preserve picture support.
+  const item = [...(clipboard.items || [])]
     .find(item => item.type.startsWith("image/"));
 
   if (item) {
-    event.preventDefault();
-
     const file = item.getAsFile();
+
     if (file) openPictureEditor(file);
+
     return;
   }
 
-  // Let Safari insert ordinary text.
+  // Accept strictly plain text.
+  const text = clipboard.getData("text/plain");
+
+  if (typeof text !== "string") return;
+  if (!text.trim()) return;
+
+  beginCodeLoad(text);
 }
 
 function handlePasteBoxInput() {
+
   if (!pasteBox) return;
 
-  // Safari may insert an image directly.
-  const image = pasteBox.querySelector("img");
+  const text = pasteBox.textContent || "";
 
-  if (image) {
-    fetch(image.src)
-      .then(response => response.blob())
-      .then(openPictureEditor)
-      .catch(console.error);
-    return;
+  pasteBox.textContent = "";
+
+  if (text.trim()) {
+    beginCodeLoad(text);
   }
-
-  const text = pasteBox.innerText;
-
-  if (text?.trim()) beginCodeLoad(text);
 }
 
 function openPictureEditor(blob) {
