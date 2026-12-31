@@ -431,3 +431,14 @@ body.code-reveal:not(.unified-mode)
   text-align:center !important;
 }
 
+/* BROWN FUNCTION BUTTON — SELECTED BLUE */
+
+body > .brown-index-wrap
+.brown-index-chip.brown-chip-selected{
+
+  background:#315C94 !important;
+  border-color:#6098DF !important;
+  color:#FFFFFF !important;
+  box-shadow:none !important;
+
+}
