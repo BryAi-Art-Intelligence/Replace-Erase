@@ -418,5 +418,16 @@ body.code-reveal:not(.unified-mode)
   mask-image:none !important;
 }
 
+/* AUTO-EXPANDING LINE NUMBER HIGHLIGHT */
 
+.code-view .code-line > .line-number-box{
+  flex:0 0 auto !important;
+  width:max-content !important;
+  min-width:34px !important;
+  max-width:none !important;
+  padding:0 3px !important;
+  box-sizing:border-box !important;
+  white-space:nowrap !important;
+  text-align:center !important;
+}
 
