@@ -615,6 +615,7 @@ function showRenameArrangeSection(item){
 /* REPLACE & ERASE — MULTI BLUE LETTERS */
 
 function updateBrownLetterSelection(){
+
   document.querySelectorAll(
     '.brown-letter-section'
   ).forEach(section => {
@@ -627,22 +628,42 @@ function updateBrownLetterSelection(){
       '.brown-index-chip'
     );
 
-    const selected = [...chips].some(chip => {
-      const item = chip.brownItem;
-      if (!item) return false;
+    let selected = false;
 
-      return getBrownItemLineKeys(item).some(
-        key => selectedLines.has(key)
+    chips.forEach(chip => {
+
+      const item = chip.brownItem;
+
+      const keys = item
+        ? getBrownItemLineKeys(item)
+        : [];
+
+      const fullySelected =
+        keys.length > 0 &&
+        keys.every(key => selectedLines.has(key));
+
+      chip.classList.toggle(
+        'brown-chip-selected',
+        fullySelected
       );
+
+      if (fullySelected){
+        selected = true;
+      }
+
     });
 
     if (letter){
+
       letter.classList.toggle(
         'brown-letter-blue',
         selected
       );
+
     }
+
   });
+
 }
 
 
