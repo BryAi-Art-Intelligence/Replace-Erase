@@ -235,9 +235,13 @@ function applyRange(x, startY, endY){
     }
   }
 
-  buttons.forEach(button => {
+buttons.forEach(button => {
+
+    let handledByPointer = false;
 
     button.addEventListener("pointerdown", e => {
+
+      handledByPointer = false;
       if (active) return;
 
       if (!lineNumberIsVisible(button, e.clientY)){
@@ -266,9 +270,11 @@ anchorIndex = buttons.indexOf(button);
 
       button.setPointerCapture(e.pointerId);
 
-      applyButton(button, e.clientY);
+applyButton(button, e.clientY);
 
-      scrollFrame = requestAnimationFrame(autoScroll);
+handledByPointer = true;
+
+scrollFrame = requestAnimationFrame(autoScroll);
     });
 
     button.addEventListener("pointermove", e => {
@@ -322,10 +328,32 @@ anchorIndex = buttons.indexOf(button);
       stopSelection();
     });
 
-    button.addEventListener("click", e => {
-      e.preventDefault();
-      e.stopPropagation();
-    });
+button.addEventListener("click", e => {
+  e.preventDefault();
+  e.stopPropagation();
+
+  if (!handledByPointer && lineNumberIsVisible(button)){
+
+    const key =
+      `${button.dataset.block}:${button.dataset.line}`;
+
+    const selected = !selectedLines.has(key);
+
+    if (selected){
+      selectedLines.add(key);
+    }else{
+      selectedLines.delete(key);
+    }
+
+    button.closest(".code-line")
+      ?.classList.toggle("selected-line", selected);
+
+    updateSelectedLineTools();
+    updateBrownLetterSelection();
+  }
+
+  handledByPointer = false;
+});
 
   });
 }
