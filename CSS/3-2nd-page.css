@@ -442,3 +442,16 @@ body > .brown-index-wrap
   box-shadow:none !important;
 
 }
+
+
+/* HIDE NATIVE SCROLL INDICATORS */
+
+#codeView,
+.brown-index-wrap{
+  scrollbar-width:none !important;
+}
+
+#codeView::-webkit-scrollbar,
+.brown-index-wrap::-webkit-scrollbar{
+  display:none !important;
+}
