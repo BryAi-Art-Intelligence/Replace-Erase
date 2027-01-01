@@ -4,7 +4,10 @@ body > .brown-index-wrap #codeSearch {
 
   display:block !important;
   flex:0 0 auto !important;
-  position:relative !important;
+position:fixed !important;
+top:auto !important;
+bottom:68px !important;
+right:18px !important;
   z-index:0 !important;
 
   width:88px !important;
@@ -30,7 +33,7 @@ body > .brown-index-wrap #codeSearch {
   box-sizing:border-box !important;
   outline:none !important;
 
-  transform:translateY(-18px) translateX(5px) !important;
+transform:none !important;
 
   -webkit-appearance:none !important;
   appearance:none !important;
