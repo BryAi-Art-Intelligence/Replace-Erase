@@ -1,4 +1,3 @@
-
 /* 8-separated-blocks.css
    Controls each separated code card after paste. */
 
@@ -53,7 +52,7 @@
 }
 
 .code-block{
-  width:76%;
+width:100%;
   max-width:360px;
 margin:0 auto 0 -15px;
   padding:14px 12px;
