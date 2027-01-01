@@ -661,14 +661,14 @@ function escapeHTML(text){
       -webkit-mask-image: linear-gradient(
         to right,
         black 0%,
-        black calc(100% - 35px),
+black calc(100% - 5px),
         transparent 100%
       );
 
       mask-image: linear-gradient(
         to right,
         black 0%,
-        black calc(100% - 35px),
+black calc(100% - 5px),
         transparent 100%
       );
 
