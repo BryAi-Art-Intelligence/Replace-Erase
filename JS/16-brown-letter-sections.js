@@ -1258,38 +1258,40 @@ const button = document.getElementById(
 
   style.textContent = `
 
-    #independentRenameButton {
+  #independentRenameButton {
 
-      position: fixed !important;
+  position: fixed !important;
 
-      top: 35px !important;
-      right: 18px !important;
+  top: auto !important;
+  bottom: 106px !important;
+  right: 18px !important;
 
-      width: 72px !important;
-      height: 32px !important;
+  width: 88px !important;
+  height: 28px !important;
+  box-sizing: border-box !important;
 
-      background: #d0cdc4 !important;
-      color: #625f58;
-      border: 2px solid #faf9f5 !important;
-      border-radius: 6px !important;
-      box-shadow: 0 3px 0 #aaa8a0 !important;
+  background: #d2cec6 !important;
+  color: #625c54;
+  border: 2px solid #f8f7f4 !important;
+  border-radius: 6px !important;
+  box-shadow: 0 3px 0 rgba(0,0,0,.18) !important;
 
-      font-size: 11px !important;
-      font-weight: 900 !important;
-      letter-spacing: 1.5px !important;
+  font-size: 11px !important;
+  font-weight: 900 !important;
+  letter-spacing: 1.5px !important;
 
-      padding: 0 !important;
-      margin: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
 
-      transform: none !important;
-      white-space: nowrap !important;
+  transform: none !important;
+  white-space: nowrap !important;
 
-      z-index: 1001 !important;
+  z-index: 1001 !important;
 
-      cursor: pointer;
-      touch-action: manipulation;
+  cursor: pointer;
+  touch-action: manipulation;
 
-    }
+}
 
     body.unified-mode #independentRenameButton {
       display: none !important;
