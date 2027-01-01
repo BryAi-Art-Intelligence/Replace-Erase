@@ -1,0 +1,37 @@
+/* ARRANGE — INDEPENDENT BUTTON */
+
+#independentArrangeButton {
+  position: fixed !important;
+  top: auto !important;
+  bottom: 144px !important;
+  right: 18px !important;
+
+  width: 88px !important;
+  height: 28px !important;
+  box-sizing: border-box !important;
+
+  background: #d2cec6 !important;
+  color: #625c54 !important;
+  border: 2px solid #f8f7f4 !important;
+  border-radius: 6px !important;
+  box-shadow: 0 3px 0 rgba(0,0,0,.18) !important;
+
+  font-size: 11px !important;
+  font-weight: 900 !important;
+  letter-spacing: 1.5px !important;
+
+  padding: 0 !important;
+  margin: 0 !important;
+
+  white-space: nowrap !important;
+  z-index: 9999 !important;
+  cursor: pointer;
+  touch-action: manipulation;
+
+  display: none;
+}
+
+body:not(.unified-mode):has(#independentRenameButton)
+> #independentArrangeButton {
+  display: block !important;
+}
