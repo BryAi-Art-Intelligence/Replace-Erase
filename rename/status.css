@@ -112,3 +112,14 @@ body:has(#privacy-data.privacy-blue) .bryai-nav {
 body:has(#privacy-data.privacy-blue) .ghost-title * {
   pointer-events: none !important;
 }
+
+/* PRIVACY BLUE MODE — FADE 5W */
+
+#bryai-5w {
+  transition: opacity .35s ease;
+}
+
+body:has(#privacy-data.privacy-blue) #bryai-5w {
+  opacity: 0;
+  pointer-events: none !important;
+}
