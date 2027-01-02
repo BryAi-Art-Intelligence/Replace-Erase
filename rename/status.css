@@ -39,14 +39,7 @@
 
 /* RENAME & ARRANGE — BOTTOM LEFT */
 
-#status{
-  position:fixed !important;
-  top:auto !important;
-  bottom:38px !important;
-  left:12px !important;
-  right:auto !important;
-  z-index:2000 !important;
-}
+
 
 /* PRIVACY & DATA — TOP LEFT */
 
