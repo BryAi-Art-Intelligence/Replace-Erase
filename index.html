@@ -144,7 +144,6 @@ window.RE_VERSION = "1";
       "undoredo/undo.js",
       "undoredo/redo.js",
       "JS/18-5w-title-fade.js",
-      "rename/status.js",
       "JS/search.js"
     ];
 
@@ -169,8 +168,6 @@ window.dispatchEvent(new Event("replaceEraseLoaded"));
       }catch(err){
         console.error(err);
 
-        const status = document.getElementById("status");
-        if (status) status.textContent = "Load error";
       }
     }
 
