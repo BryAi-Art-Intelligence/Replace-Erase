@@ -95,3 +95,20 @@
   right:auto !important;
   z-index:2000 !important;
 }
+
+/* PRIVACY & DATA — BLUE MODE */
+
+.ghost-title,
+.bryai-nav {
+  transition: opacity .35s ease;
+}
+
+body:has(#privacy-data.privacy-blue) .ghost-title,
+body:has(#privacy-data.privacy-blue) .bryai-nav {
+  opacity: 0;
+  pointer-events: none !important;
+}
+
+body:has(#privacy-data.privacy-blue) .ghost-title * {
+  pointer-events: none !important;
+}
