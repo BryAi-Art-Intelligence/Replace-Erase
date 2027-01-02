@@ -664,7 +664,7 @@ function enableToolbarSwipe(){
     dragging = false;
     clearSwipeLight();
 
-    if (dx > 70) enterUnifiedMode();
+if (dx > 70) copyFinalBuild();
     if (dx < -70) undoLastChange();
   });
 
