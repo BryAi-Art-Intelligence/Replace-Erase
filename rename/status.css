@@ -3,6 +3,25 @@
 
 /* ORIGINAL STATUS */
 
+.status{
+  position:absolute;
+  display:block;
+  top:10px;
+  left:12px;
+  z-index:2000;
+  font-size:15px;
+  font-weight:800;
+  letter-spacing:.08em;
+  color:rgba(0,0,0,.2);
+  cursor:pointer;
+  user-select:none;
+  -webkit-user-select:none;
+  transition:
+    color .22s ease,
+    text-shadow .22s ease,
+
+  touch-action:manipulation;
+}
 
 /* ORIGINAL GREEN STATUS */
 
